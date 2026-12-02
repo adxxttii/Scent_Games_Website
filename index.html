@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scent Games | Play Your Scent</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip" href="#MainContent">Skip to content</a>
+  <div class="announcement">PLAY YOUR SCENT — Discover your signature fragrance</div>
+  <header class="header">
+    <details class="mobile-menu">
+      <summary>Menu</summary><a href="index.html">Home</a><a href="#products">Shop</a><a href="#story">About</a>
+    </details>
+    <nav class="desktop-nav"><a href="index.html">Home</a><a href="#products">Shop</a><a href="#story">About</a></nav>
+    <a class="logo" href="index.html">SCENT GAMES<span>.</span></a>
+    <div class="actions"><a href="#products">Search</a><a href="cart.html">Bag (<span data-count>0</span>)</a></div>
+  </header>
+  <main id="MainContent">
+    <!-- HERO: single-div hero banner -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE SIGNATURE COLLECTION</p>
+        <h1>Play Your Scent.</h1>
+        <p>A fragrance for every mood. Make every moment yours.</p>
+        <a class="btn" href="#products">Explore fragrances</a>
+      </div>
+    </section>
+    <section class="wrap">
+      <h2 class="center">Find your fragrance</h2>
+      <div class="categories">
+        <a class="category" href="#products">
+          <div class="category-art" style="background:#a9c4ca"></div>
+          <h3>Fresh</h3>
+        </a>
+        <a class="category" href="#products">
+          <div class="category-art" style="background:#e6d4b4"></div>
+          <h3>Vanilla</h3>
+        </a>
+        <a class="category" href="#products">
+          <div class="category-art" style="background:#a68b70"></div>
+          <h3>Woody</h3>
+        </a>
+        <a class="category" href="#products">
+          <div class="category-art" style="background:#d7b2bc"></div>
+          <h3>Floral</h3>
+        </a>
+      </div>
+    </section>
+    <section class="wrap bundle-section" id="bundle">
+      <div class="bundle-head center">
+        <p class="eyebrow">PLAY YOUR WAY</p>
+        <h2>Build your own bundle</h2>
+        <p class="section-sub">Pick any 3 fragrances to curate your signature trio and unlock 15% bundle savings.</p>
+      </div>
+      <div class="bundle-layout">
+        <div class="bundle-grid" id="bundle-grid"></div>
+        <aside class="bundle-summary" aria-label="Your custom bundle">
+          <div class="bundle-summary-top">
+            <p class="eyebrow">YOUR TRIO</p>
+            <h3>Custom Scent Bundle</h3>
+            <p class="bundle-status" id="bundle-status">Select 3 fragrances to complete your bundle</p>
+          </div>
+          <div class="bundle-slots" id="bundle-slots"></div>
+          <div class="bundle-totals">
+            <div class="bundle-row"><span>Bundle savings</span><strong id="bundle-discount">15% off on 3</strong></div>
+            <div class="bundle-row"><span>Bundle total</span><strong id="bundle-total">Select 3 scents</strong></div>
+          </div>
+          <button class="btn" id="bundle-add" type="button" disabled>Select 3 scents (0/3)</button>
+          <button class="btn outline bundle-clear" id="bundle-clear" type="button" hidden>Clear selection</button>
+          <p class="bundle-feedback" id="bundle-feedback" aria-live="polite"></p>
+        </aside>
+      </div>
+    </section>
+    <section class="wrap" id="products">
+      <p class="eyebrow center">DISCOVER YOUR NEXT OBSESSION</p>
+      <h2 class="center">The Scent Edit</h2>
+      <div class="products" id="product-grid"></div>
+      <div class="center"><a class="btn outline" href="#products">Shop all</a></div>
+    </section>
+    <section class="wrap ugc-section" id="ugc">
+      <div class="ugc-head">
+        <div>
+          <p class="eyebrow">@SCENTGAMES · COMMUNITY</p>
+          <h2>Seen &amp; Scented</h2>
+        </div>
+        <p class="section-sub">Real rituals and daily scent layers shared by our community. Tag
+          <strong>@scentgames</strong> to be featured.</p>
+      </div>
+      <div class="ugc-grid" id="ugc-grid"></div>
+    </section>
+    <dialog class="ugc-modal" id="ugc-modal" aria-label="Community scent post"></dialog>
+    <section class="story" id="story">
+      <p class="eyebrow">SCENT GAMES</p>
+      <h2>Your mood. Your rules. Your scent.</h2>
+      <p>Fragrance is a form of self-expression. Find the scent that feels like you.</p><a class="btn"
+        href="#products">Discover more</a>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-subscribe">
+        <h3>Subscribe</h3>
+        <p class="footer-sub">Enter your email below to be the first to know about new collections and product launches.
+        </p>
+        <form id="newsletter">
+          <div class="subscribe-pill">
+            <input type="email" required placeholder="Enter your email" aria-label="Enter your email">
+            <button class="subscribe-btn" type="submit" aria-label="Subscribe">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <p id="newsletter-message" aria-live="polite"></p>
+        </form>
+      </div>
+      <div>
+        <h3>Shop</h3>
+      </div>
+      <div>
+        <h3>About</h3>
+        <a href="#story">About us</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#products">All Products</a>
+      </div>
+      <div>
+        <h3>Need help?</h3>
+        <a href="#products">Search</a>
+        <a href="#terms">Terms &amp; Conditions</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#refund">Refund and Return</a>
+        <a href="#shipping">Shipping Policy</a>
+      </div>
+      <div id="contact">
+        <h3>Contact us</h3>
+        <a href="mailto:scentgames2026@gmail.com">scentgames2026@gmail.com</a>
+        <a href="tel:+919278451118">+91 9278451118</a>
+        <p class="footer-timing">Timing: 9:00am to 6:00pm, Monday to Saturday</p>
+      </div>
+    </div>
+    <p class="footer-brand">SCENT GAMES</p>
+    <p class="copyright">© 2026 Scent Games</p>
+  </footer>
+</body>
+
+</html>
