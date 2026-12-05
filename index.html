@@ -14,9 +14,9 @@
   <div class="announcement">PLAY YOUR SCENT — Discover your signature fragrance</div>
   <header class="header">
     <details class="mobile-menu">
-      <summary>Menu</summary><a href="index.html">Home</a><a href="#products">Shop</a><a href="#story">About</a>
+      <summary>Menu</summary><a href="index.html">Home</a><a href="#products">Shop</a><a href="#bundle">Bundle</a><a href="#story">About</a>
     </details>
-    <nav class="desktop-nav"><a href="index.html">Home</a><a href="#products">Shop</a><a href="#story">About</a></nav>
+    <nav class="desktop-nav"><a href="index.html">Home</a><a href="#products">Shop</a><a href="#bundle">Bundle</a><a href="#story">About</a></nav>
     <a class="logo" href="index.html">SCENT GAMES<span>.</span></a>
     <div class="actions"><a href="#products">Search</a><a href="cart.html">Bag (<span data-count>0</span>)</a></div>
   </header>
@@ -33,20 +33,20 @@
     <section class="wrap">
       <h2 class="center">Find your fragrance</h2>
       <div class="categories">
-        <a class="category" href="#products">
-          <div class="category-art" style="background:#a9c4ca"></div>
+        <a class="category" href="#products" data-filter="Fresh">
+          <div class="category-art" style="background:#a9c4ca"><img src="assets/note-fresh.jpg" alt="Fresh — Citrus &amp; Sea Salt" loading="lazy"></div>
           <h3>Fresh</h3>
         </a>
-        <a class="category" href="#products">
-          <div class="category-art" style="background:#e6d4b4"></div>
+        <a class="category" href="#products" data-filter="Vanilla">
+          <div class="category-art" style="background:#e6d4b4"><img src="assets/note-vanilla.jpg" alt="Vanilla — Madagascar Vanilla Bean" loading="lazy"></div>
           <h3>Vanilla</h3>
         </a>
-        <a class="category" href="#products">
-          <div class="category-art" style="background:#a68b70"></div>
+        <a class="category" href="#products" data-filter="Woody">
+          <div class="category-art" style="background:#a68b70"><img src="assets/note-woody.jpg" alt="Woody — Oud, Amber &amp; Cardamom" loading="lazy"></div>
           <h3>Woody</h3>
         </a>
-        <a class="category" href="#products">
-          <div class="category-art" style="background:#d7b2bc"></div>
+        <a class="category" href="#products" data-filter="Floral">
+          <div class="category-art" style="background:#d7b2bc"><img src="assets/note-floral.svg" alt="Floral — Rose &amp; Botanicals" loading="lazy"></div>
           <h3>Floral</h3>
         </a>
       </div>
@@ -79,8 +79,21 @@
     <section class="wrap" id="products">
       <p class="eyebrow center">DISCOVER YOUR NEXT OBSESSION</p>
       <h2 class="center">The Scent Edit</h2>
+      <div class="product-filters" id="product-filters" role="group" aria-label="Filter fragrances">
+        <button class="pdp-pill is-active" type="button" data-filter="Extrait de Parfum" aria-pressed="true">Extrait de Parfum</button>
+        <button class="pdp-pill" type="button" data-filter="Solid Perfume" aria-pressed="false">Solid Perfume</button>
+        <button class="pdp-pill" type="button" data-filter="Fresh" aria-pressed="false">Fresh</button>
+        <button class="pdp-pill" type="button" data-filter="Vanilla" aria-pressed="false">Vanilla</button>
+        <button class="pdp-pill" type="button" data-filter="Woody" aria-pressed="false">Woody</button>
+        <button class="pdp-pill" type="button" data-filter="Floral" aria-pressed="false">Floral</button>
+      </div>
       <div class="products" id="product-grid"></div>
-      <div class="center"><a class="btn outline" href="#products">Shop all</a></div>
+    </section>
+    <section class="available-section" id="available" aria-label="Also available at">
+      <h2 class="available-heading">WE'RE ALSO AVAILABLE AT</h2>
+      <div class="available-marquee">
+        <div class="available-track" id="available-track"></div>
+      </div>
     </section>
     <section class="wrap ugc-section" id="ugc">
       <div class="ugc-head">
