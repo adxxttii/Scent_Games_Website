@@ -959,6 +959,26 @@ footer a:hover {
     margin: 20px 0 8px
 }
 
+.products-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px
+}
+
+.products-actions[hidden] {
+    display: none
+}
+
+#show-all-products {
+    background: #e8dfd0;
+    color: var(--ink);
+    border-color: var(--ink)
+}
+
+#show-all-products:hover {
+    background: #dfd3bf
+}
+
 .pdp-pill {
     font: inherit;
     font-size: 12px;

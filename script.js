@@ -370,20 +370,32 @@ function picture(p) { return p.image ? `<img src="${encodeURI(p.image)}" alt="${
 function productCard(p) {
   return `<article class="product-card"><a class="product-image" href="product.html?id=${p.id}">${picture(p)}${saveTag(p)}</a><div class="product-info"><a href="product.html?id=${p.id}"><h3>${p.name}</h3></a><p class="pdp-card-note">${p.note}</p><p class="price-line">${priceHtml(p)}</p><button class="btn outline" data-buy="${p.id}">Add to bag</button></div></article>`;
 }
+const SCENT_EDIT_LIMIT = 4;
 const grid = document.querySelector('#product-grid');
 const filterBar = document.querySelector('#product-filters');
+const productsActions = document.querySelector('#products-actions');
+const showAllBtn = document.querySelector('#show-all-products');
 let activeFilter = 'Extrait de Parfum';
-function renderProducts(filter = 'Extrait de Parfum') {
+let showAllProducts = false;
+function renderProducts(filter = activeFilter, expand = false) {
   activeFilter = filter;
+  showAllProducts = expand;
   if (!grid) return;
   const list = products.filter(p => p.format === filter || p.category === filter);
-  grid.innerHTML = list.map(productCard).join('');
+  const visible = showAllProducts ? list : list.slice(0, SCENT_EDIT_LIMIT);
+  grid.innerHTML = visible.map(productCard).join('');
   if (filterBar) {
     filterBar.querySelectorAll('[data-filter]').forEach(btn => {
       const on = btn.dataset.filter === filter;
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+  }
+  if (productsActions && showAllBtn) {
+    const hasMore = list.length > SCENT_EDIT_LIMIT;
+    productsActions.hidden = !hasMore;
+    showAllBtn.textContent = showAllProducts ? 'Show Less' : 'All Products';
+    showAllBtn.setAttribute('aria-expanded', showAllProducts ? 'true' : 'false');
   }
 }
 renderProducts('Extrait de Parfum');
@@ -745,6 +757,7 @@ function renderCart() {
 document.addEventListener('click', e => {
   const filterBtn = e.target.closest('[data-filter]');
   if (filterBtn) { renderProducts(filterBtn.dataset.filter); return; }
+  if (e.target.closest('#show-all-products')) { renderProducts(activeFilter, !showAllProducts); return; }
   const inc = e.target.closest('[data-bundle-inc]');
   if (inc && bundleSelection.length < BUNDLE_SIZE) { bundleSelection.push(inc.dataset.bundleInc); if (bundleFeedback) bundleFeedback.textContent = ''; renderBundle(); return; }
   const dec = e.target.closest('[data-bundle-dec]');
