@@ -400,6 +400,40 @@ function renderProducts(filter = activeFilter, expand = false) {
 }
 renderProducts('Extrait de Parfum');
 
+[
+  { grid: '#discover-edps', count: '#discover-edps-count', format: 'Extrait de Parfum', limit: 2 },
+  { grid: '#discover-solids', count: '#discover-solids-count', format: 'Solid Perfume', limit: 2 },
+  { grid: '#all-edps', count: '#all-edps-count', format: 'Extrait de Parfum' },
+  { grid: '#all-solids', count: '#all-solids-count', format: 'Solid Perfume' }
+].forEach(({ grid: gridSel, count: countSel, format, limit }) => {
+  const el = document.querySelector(gridSel);
+  if (!el) return;
+  const items = products.filter(p => p.format === format);
+  const shown = typeof limit === 'number' ? items.slice(0, limit) : items;
+  el.innerHTML = shown.map(productCard).join('');
+  const countEl = document.querySelector(countSel);
+  if (countEl) {
+    countEl.textContent = typeof limit === 'number' && items.length > limit
+      ? `Showing ${shown.length} of ${items.length}`
+      : `${items.length} ${items.length === 1 ? 'scent' : 'scents'}`;
+  }
+});
+
+const catalogFilters = document.querySelector('#catalog-filters');
+function setCatalogFilter(choice = 'all') {
+  const edpsSection = document.querySelector('#edps-section');
+  const solidsSection = document.querySelector('#solids-section');
+  if (edpsSection) edpsSection.hidden = choice === 'solids';
+  if (solidsSection) solidsSection.hidden = choice === 'edps';
+  if (catalogFilters) {
+    catalogFilters.querySelectorAll('[data-catalog-filter]').forEach(btn => {
+      const on = btn.dataset.catalogFilter === choice;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+}
+
 // Build Your Own Bundle (3-scent trio)
 const BUNDLE_SIZE = 3;
 const BUNDLE_DISCOUNT = 0.15;
@@ -757,6 +791,8 @@ function renderCart() {
 document.addEventListener('click', e => {
   const filterBtn = e.target.closest('[data-filter]');
   if (filterBtn) { renderProducts(filterBtn.dataset.filter); return; }
+  const catalogBtn = e.target.closest('[data-catalog-filter]');
+  if (catalogBtn) { setCatalogFilter(catalogBtn.dataset.catalogFilter); return; }
   if (e.target.closest('#show-all-products')) { renderProducts(activeFilter, !showAllProducts); return; }
   const inc = e.target.closest('[data-bundle-inc]');
   if (inc && bundleSelection.length < BUNDLE_SIZE) { bundleSelection.push(inc.dataset.bundleInc); if (bundleFeedback) bundleFeedback.textContent = ''; renderBundle(); return; }
