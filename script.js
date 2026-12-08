@@ -19,7 +19,9 @@ const products = [
     price: 849,
     comparePrice: 1499,
     image: 'Amazon/Blue Drip/BLUE DRIP.jpg',
-    images: ['Amazon/Blue Drip/BLUE DRIP.jpg']
+    images: ['Amazon/Blue Drip/BLUE DRIP.jpg'],
+    amazonUrl: 'https://www.amazon.in/Luxury-Perfume-Lasting-Sporty-Tropical/dp/B0HFC8R2NC/ref=sr_1_7?crid=GWLJH72RHDTG&dib=eyJ2IjoiMSJ9.KXTzEoX8HfjmDVz3mbwJHunmoWSATcSAMoorwxraxoB13p5ayNw-9UapTlr8l6SaVEK0g7iG1CblwHtINL-WPNmuQn-Tm-NqHA2rzq5OjPfF7mvLW01-ShsDsfObJi-FAissL3NJXcgTFiTOgfx_XfidwZlM4pDF72uLfffahnLH6I7sdDYclgpSwVDIrRxLPt5LjrJxEZMOOHjffeQokx6G9Bs9X0NpFsHTY03iOh_sofdSnMazvL53Q-s1iwhIBH5Gra3R-XqEZhHY6bORZ-Uq2uM1PhUoq8B2nKEO_Ws.vj6bEJbj2AdbOFhEOWoURJcna5DoAj9a2cv0ubwlkmc&dib_tag=se&keywords=scent+games&qid=1796555797&sprefix=scent+game%2Caps%2C360&sr=8-7',
+    flipkartUrl: 'https://www.flipkart.com/product/p/itme?pid=PERHTGW7RQPHXJ9W'
   },
   {
     id: 'rich-af',
@@ -50,7 +52,9 @@ const products = [
       'Amazon/Rich AF/5.png',
       'Amazon/Rich AF/6.png',
       'Amazon/Rich AF/7.png'
-    ]
+    ],
+    amazonUrl: 'https://www.amazon.in/Extrait-Parfum-Perfume-Concentration-Lasting/dp/B0HH3PCXFD/ref=sr_1_8?crid=IT99JQ2E0NEN&dib=eyJ2IjoiMSJ9.MS-CZZ5ngNXcNCg9s_cJjtcLLeQCM420gqcNV0v08pCza5kakiOYjHphLEvbhZKQ.O_XBgfPZP6Cuv37y31ich9GeqsSWRU7A6YIGJMUwiOc&dib_tag=se&keywords=scent+games+rich+af&qid=1796556063&sprefix=scent+games+rich+a%2Caps%2C347&sr=8-8',
+    flipkartUrl: 'https://www.flipkart.com/product/p/itme?pid=PERHTGY96R4QX33H'
   },
   {
     id: 'what-if',
@@ -81,7 +85,9 @@ const products = [
       'Amazon/What IF/5.png',
       'Amazon/What IF/6.png',
       'Amazon/What IF/7.png'
-    ]
+    ],
+    amazonUrl: '',
+    flipkartUrl: ''
   },
   {
     id: 'lush-muse',
@@ -111,7 +117,9 @@ const products = [
       'Amazon/Lush Muse/5.png',
       'Amazon/Lush Muse/6.png',
       'Amazon/Lush Muse/7.png'
-    ]
+    ],
+    amazonUrl: '',
+    flipkartUrl: ''
   },
   {
     id: 'vanillicious',
@@ -142,7 +150,9 @@ const products = [
       'Amazon/Vanillicious/5.png',
       'Amazon/Vanillicious/6.png',
       'Amazon/Vanillicious/7.png'
-    ]
+    ],
+    amazonUrl: '',
+    flipkartUrl: ''
   },
   {
     id: 'rouge-fantasy',
@@ -173,7 +183,9 @@ const products = [
       'Amazon/Rouge Fantasy/5.png',
       'Amazon/Rouge Fantasy/6.png',
       'Amazon/Rouge Fantasy/7.png'
-    ]
+    ],
+    amazonUrl: '',
+    flipkartUrl: ''
   },
   {
     id: 'rich-af-solid',
@@ -202,7 +214,9 @@ const products = [
       'Amazon/Rich AF Solid Perfume/rich-af-solid-perfume-2674768.jpg',
       'Amazon/Rich AF Solid Perfume/rich-af-solid-perfume-9089495.jpg',
       'Amazon/Rich AF Solid Perfume/rich-af-solid-perfume-2195676.jpg'
-    ]
+    ],
+    amazonUrl: '',
+    flipkartUrl: ''
   },
   {
     id: 'what-if-solid',
@@ -230,7 +244,9 @@ const products = [
       'Amazon/What IF Solid Perfume/what-if-solid-perfume-3072256.jpg',
       'Amazon/What IF Solid Perfume/what-if-solid-perfume-4711036.jpg',
       'Amazon/What IF Solid Perfume/what-if-solid-perfume-9425806.jpg'
-    ]
+    ],
+    amazonUrl: '',
+    flipkartUrl: ''
   },
   {
     id: 'vanillicious-solid',
@@ -258,7 +274,9 @@ const products = [
       'Amazon/Vanillicious Solid Perfume/WhatsApp Image 2026-09-05 at 14.57.09 (1).jpeg',
       'Amazon/Vanillicious Solid Perfume/WhatsApp Image 2026-09-05 at 14.57.09 (3).jpeg',
       'Amazon/Vanillicious Solid Perfume/WhatsApp Image 2026-09-05 at 14.57.09 (2).jpeg'
-    ]
+    ],
+    amazonUrl: '',
+    flipkartUrl: ''
   },
   {
     id: 'rouge-fantasy-solid',
@@ -285,7 +303,9 @@ const products = [
       'Amazon/Rouge Fantasy Solid Perfume/WhatsApp Image 2026-09-05 at 12.12.59.jpeg',
       'Amazon/Rouge Fantasy Solid Perfume/WhatsApp Image 2026-09-05 at 12.12.59 (1).jpeg',
       'Amazon/Rouge Fantasy Solid Perfume/WhatsApp Image 2026-09-05 at 12.12.59 (2).jpeg'
-    ]
+    ],
+    amazonUrl: '',
+    flipkartUrl: ''
   },
   {
     id: 'solid-perfume-pack-4',
@@ -312,7 +332,9 @@ const products = [
       'Amazon/What IF Solid Perfume/what-if-solid-perfume-2462166.jpg',
       'Amazon/Vanillicious Solid Perfume/WhatsApp Image 2026-09-05 at 14.57.09 (4).jpeg',
       'Amazon/Rouge Fantasy Solid Perfume/WhatsApp Image 2026-09-05 at 12.12.58.jpeg'
-    ]
+    ],
+    amazonUrl: '',
+    flipkartUrl: ''
   }
 ];
 // Edit UGC posts here. Add an image or video path to replace the editorial card art.
@@ -362,14 +384,74 @@ const money = p => p == null ? 'Price to be added' : new Intl.NumberFormat('en-I
 const discountPct = p => (p && typeof p.price === 'number' && typeof p.comparePrice === 'number' && p.comparePrice > p.price) ? Math.round((1 - p.price / p.comparePrice) * 100) : 0;
 const saveTag = p => { const d = discountPct(p); return d ? `<span class="tag save-tag">SAVE ${d}%</span>` : ''; };
 const priceHtml = p => `<span class="price-sale">${money(p.price)}</span>${p.comparePrice && p.comparePrice > p.price ? ` <s class="price-mrp">${money(p.comparePrice)}</s>` : ''}`;
+const freeSolidOptions = products.filter(p => p.format === 'Solid Perfume' && p.id !== 'solid-perfume-pack-4');
 let bag = {};
-try { bag = JSON.parse(localStorage.getItem('sg-bag') || '{}'); } catch { }
-function save() { try { localStorage.setItem('sg-bag', JSON.stringify(bag)); } catch { } document.querySelectorAll('[data-count]').forEach(e => e.textContent = Object.values(bag).reduce((a, b) => a + b, 0)); }
-function add(id, qty = 1) { bag[id] = (bag[id] || 0) + qty; save(); }
+let freeGift = '';
+try {
+  bag = JSON.parse(localStorage.getItem('sg-bag') || '{}');
+  freeGift = localStorage.getItem('sg-free-gift') || '';
+} catch { }
+if (freeGift && !freeSolidOptions.some(g => g.id === freeGift)) freeGift = '';
+function save() {
+  const totalCount = Object.values(bag).reduce((a, b) => a + b, 0);
+  if (totalCount === 0) freeGift = '';
+  try {
+    localStorage.setItem('sg-bag', JSON.stringify(bag));
+    if (freeGift) localStorage.setItem('sg-free-gift', freeGift);
+    else localStorage.removeItem('sg-free-gift');
+  } catch { }
+  document.querySelectorAll('[data-count]').forEach(e => e.textContent = totalCount);
+}
+function setFreeGift(id) {
+  freeGift = freeSolidOptions.some(g => g.id === id) ? id : '';
+  save();
+}
+function defaultGiftFor(productId) {
+  const p = products.find(item => item.id === productId);
+  if (p && p.pairId && freeSolidOptions.some(g => g.id === p.pairId)) return p.pairId;
+  return freeSolidOptions[0]?.id || '';
+}
+function add(id, qty = 1, giftId = '') {
+  bag[id] = (bag[id] || 0) + qty;
+  if (giftId && freeSolidOptions.some(g => g.id === giftId)) freeGift = giftId;
+  else if (!freeGift) freeGift = defaultGiftFor(id);
+  save();
+}
+function freeGiftCardsHtml(selectedId, attrName) {
+  return freeSolidOptions.map(g => {
+    const shortName = g.name.replace(/ Solid Perfume$/i, '');
+    const active = g.id === selectedId;
+    return `<button class="gift-option${active ? ' is-active' : ''}" type="button" ${attrName}="${g.id}" aria-pressed="${active ? 'true' : 'false'}">
+      <span class="gift-thumb"><img src="${encodeURI(g.image)}" alt="${g.name}"></span>
+      <span class="gift-meta"><strong>${shortName}</strong><small>10 g · FREE</small></span>
+    </button>`;
+  }).join('');
+}
 function picture(p) { return p.image ? `<img src="${encodeURI(p.image)}" alt="${p.name}" loading="lazy">` : '<div class="placeholder">SG.</div>'; }
 function productCard(p) {
   return `<article class="product-card"><a class="product-image" href="product.html?id=${p.id}">${picture(p)}${saveTag(p)}</a><div class="product-info"><a href="product.html?id=${p.id}"><h3>${p.name}</h3></a><p class="pdp-card-note">${p.note}</p><p class="price-line">${priceHtml(p)}</p><button class="btn outline" data-buy="${p.id}">Add to bag</button></div></article>`;
 }
+const discoverGrid = document.querySelector('#discover-grid');
+if (discoverGrid) {
+  const featuredIds = ['rich-af', 'lush-muse', 'blue-drip', 'what-if'];
+  const featured = featuredIds.map(id => products.find(p => p.id === id)).filter(Boolean);
+  discoverGrid.innerHTML = featured.map(p => {
+    const ml = parseInt(p.sizes?.[0], 10) || 50;
+    const perMl = typeof p.price === 'number' ? `₹${(p.price / ml).toFixed(2)} / ML` : '';
+    const audienceLabel = p.audience === 'Unisex' ? 'for Unisex' : p.audience;
+    return `<article class="discover-card">
+      <a class="discover-link" href="product.html?id=${p.id}">
+        <div class="discover-media">${picture(p)}${saveTag(p)}</div>
+        <div class="discover-body">
+          <h3>${p.name} ${p.format} ${audienceLabel} – ${p.sizes?.[0] || '50ml'}</h3>
+          <p class="price-line">${priceHtml(p)}</p>
+          ${perMl ? `<p class="discover-unit">${perMl}</p>` : ''}
+        </div>
+      </a>
+    </article>`;
+  }).join('');
+}
+
 const SCENT_EDIT_LIMIT = 4;
 const grid = document.querySelector('#product-grid');
 const filterBar = document.querySelector('#product-filters');
@@ -614,6 +696,7 @@ if (detail) {
   if (!p) {
     document.title = 'Scent Games | Fragrance Not Found';
     if (breadcrumb) breadcrumb.innerHTML = '<a href="index.html">Home</a> <span>/</span> <a href="index.html#products">Shop</a> <span>/</span> <span>Not found</span>';
+    const initialGift = freeGift || defaultGiftFor(p.id);
     detail.innerHTML = `<div class="pdp-empty">
       <p class="eyebrow">SCENT GAMES</p>
       <h1>Fragrance not found</h1>
@@ -636,6 +719,7 @@ if (detail) {
         { id: 'notes', label: 'Notes' },
         { id: 'mood', label: 'Profile' }
       ];
+    const initialGift = freeGift || defaultGiftFor(p.id);
     detail.innerHTML = `
       <div class="gallery">
         <div class="pdp-stage" id="pdp-stage">${renderPdpStage(p, views[0].id)}</div>
@@ -678,6 +762,17 @@ if (detail) {
           ${pairProduct ? `<p class="pdp-format-link">Also available in <a href="product.html?id=${pairProduct.id}">${pairProduct.name} (${pairProduct.sizes[0]}) →</a></p>` : ''}
         </div>
 
+        <div class="pdp-free-gift" aria-label="Complimentary solid perfume">
+          <div class="pdp-gift-head">
+            <div>
+              <span class="pdp-option-label">Free gift with website order</span>
+              <p class="pdp-gift-sub">Pick a complimentary 10 g Solid Perfume (worth ₹299)</p>
+            </div>
+            <span class="pdp-gift-badge">FREE</span>
+          </div>
+          <div class="gift-grid" id="pdp-gift-grid">${freeGiftCardsHtml(initialGift, 'data-pdp-gift')}</div>
+        </div>
+
         <div class="pdp-purchase">
           <div class="pdp-qty" aria-label="Quantity selector">
             <button type="button" data-qty-dec aria-label="Decrease quantity">−</button>
@@ -687,6 +782,20 @@ if (detail) {
           <button class="btn pdp-add-btn" type="button" data-pdp-buy="${p.id}">Add to bag</button>
         </div>
         <p class="pdp-feedback" id="pdp-feedback" aria-live="polite"></p>
+
+        <div class="pdp-marketplaces" aria-label="Buy on marketplaces">
+          <span class="pdp-option-label">Also available on</span>
+          <div class="pdp-marketplace-btns">
+            <a class="pdp-mp-btn pdp-mp-amazon" href="${p.amazonUrl || `https://www.amazon.in/s?k=${encodeURIComponent(`Scent Games ${p.name}`)}`}" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><text x="4" y="15" fill="#111" font-family="Arial,sans-serif" font-size="14" font-weight="800">a</text><path d="M4 18.5c4.5 2.5 11.5 2.5 16 0" stroke="#FF9900" stroke-width="2" stroke-linecap="round"/></svg>
+              <span>Buy on Amazon</span>
+            </a>
+            <a class="pdp-mp-btn pdp-mp-flipkart" href="${p.flipkartUrl || `https://www.flipkart.com/search?q=${encodeURIComponent(`Scent Games ${p.name}`)}`}" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="4" fill="#FFE500"/><text x="8.5" y="17.5" fill="#2874F0" font-family="Arial,sans-serif" font-size="13" font-weight="900" font-style="italic">f</text></svg>
+              <span>Buy on Flipkart</span>
+            </a>
+          </div>
+        </div>
 
         <div class="pdp-bundle-banner">
           <div>
@@ -742,14 +851,26 @@ if (detail) {
         qtyInput.value = String(Math.min(10, (parseInt(qtyInput.value, 10) || 1) + 1));
         return;
       }
+      const giftBtn = e.target.closest('[data-pdp-gift]');
+      if (giftBtn) {
+        detail.querySelectorAll('[data-pdp-gift]').forEach(btn => {
+          const active = btn === giftBtn;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        if (Object.values(bag).some(q => q > 0)) setFreeGift(giftBtn.dataset.pdpGift);
+        return;
+      }
       const pdpBuy = e.target.closest('[data-pdp-buy]');
       if (pdpBuy) {
         const qty = Math.max(1, Math.min(10, parseInt(qtyInput?.value, 10) || 1));
         const activeSize = detail.querySelector('.pdp-size.is-active')?.dataset.pdpSize || sizes[0];
-        add(p.id, qty);
+        const chosenGiftId = detail.querySelector('[data-pdp-gift].is-active')?.dataset.pdpGift || initialGift;
+        add(p.id, qty, chosenGiftId);
+        const giftProduct = freeSolidOptions.find(g => g.id === chosenGiftId);
         pdpBuy.textContent = 'Added to bag';
         const fb = document.querySelector('#pdp-feedback');
-        if (fb) fb.innerHTML = `Added ${qty} × ${p.name} (${activeSize}) to your bag. <a href="cart.html">View bag →</a>`;
+        if (fb) fb.innerHTML = `Added ${qty} × ${p.name} (${activeSize})${giftProduct ? ` + FREE ${giftProduct.name}` : ''} to your bag. <a href="cart.html">View bag →</a>`;
       }
     });
 
@@ -785,10 +906,36 @@ function renderCart() {
   if (!el) return;
   const items = products.filter(p => bag[p.id] > 0);
   if (!items.length) { el.innerHTML = '<p>Your bag is empty.</p>'; return; }
+  if (!freeGift || !freeSolidOptions.some(g => g.id === freeGift)) {
+    freeGift = defaultGiftFor(items[0].id);
+    save();
+  }
+  const giftProduct = freeSolidOptions.find(g => g.id === freeGift);
   const subtotal = items.reduce((sum, p) => sum + (p.price || 0) * bag[p.id], 0);
-  el.innerHTML = items.map(p => `<div class="cart-row">${p.image ? `<a class="cart-thumb" href="product.html?id=${p.id}"><img src="${encodeURI(p.image)}" alt="${p.name}"></a>` : ''}<div><a href="product.html?id=${p.id}"><h3>${p.name}</h3></a><p class="price-line">${priceHtml(p)} × ${bag[p.id]} = <strong>${money((p.price || 0) * bag[p.id])}</strong></p><button class="btn outline" data-remove="${p.id}">Remove one</button></div></div>`).join('') + `<div class="cart-summary"><span>Subtotal</span><strong>${money(subtotal)}</strong></div>`;
+  el.innerHTML = items.map(p => `<div class="cart-row">${p.image ? `<a class="cart-thumb" href="product.html?id=${p.id}"><img src="${encodeURI(p.image)}" alt="${p.name}"></a>` : ''}<div><a href="product.html?id=${p.id}"><h3>${p.name}</h3></a><p class="price-line">${priceHtml(p)} × ${bag[p.id]} = <strong>${money((p.price || 0) * bag[p.id])}</strong></p><button class="btn outline" data-remove="${p.id}">Remove one</button></div></div>`).join('')
+    + (giftProduct ? `<div class="cart-row cart-gift-row">
+        <a class="cart-thumb" href="product.html?id=${giftProduct.id}"><img src="${encodeURI(giftProduct.image)}" alt="${giftProduct.name}"></a>
+        <div>
+          <span class="pdp-gift-badge">FREE WEBSITE GIFT</span>
+          <h3>${giftProduct.name} (10 g)</h3>
+          <p class="price-line"><strong class="price-sale">FREE</strong> <s class="price-mrp">${money(giftProduct.price)}</s></p>
+        </div>
+      </div>` : '')
+    + `<div class="cart-free-gift">
+        <div class="pdp-gift-head">
+          <div>
+            <span class="pdp-option-label">Select your free solid perfume</span>
+            <p class="pdp-gift-sub">Complimentary with your website order — switch scent anytime:</p>
+          </div>
+          <span class="pdp-gift-badge">₹0</span>
+        </div>
+        <div class="gift-grid">${freeGiftCardsHtml(freeGift, 'data-cart-gift')}</div>
+      </div>`
+    + `<div class="cart-summary"><span>Subtotal (incl. free solid perfume)</span><strong>${money(subtotal)}</strong></div>`;
 }
 document.addEventListener('click', e => {
+  const cartGiftBtn = e.target.closest('[data-cart-gift]');
+  if (cartGiftBtn) { setFreeGift(cartGiftBtn.dataset.cartGift); renderCart(); return; }
   const filterBtn = e.target.closest('[data-filter]');
   if (filterBtn) { renderProducts(filterBtn.dataset.filter); return; }
   const catalogBtn = e.target.closest('[data-catalog-filter]');
@@ -803,10 +950,11 @@ document.addEventListener('click', e => {
   if (e.target.closest('#bundle-clear')) { bundleSelection = []; if (bundleFeedback) bundleFeedback.textContent = ''; renderBundle(); return; }
   if (e.target.closest('#bundle-add') && bundleSelection.length === BUNDLE_SIZE) {
     bundleSelection.forEach(id => { bag[id] = (bag[id] || 0) + 1; });
+    if (!freeGift) freeGift = defaultGiftFor(bundleSelection[0]);
     save();
     bundleSelection = [];
     renderBundle();
-    if (bundleFeedback) bundleFeedback.textContent = 'Your 3-scent bundle has been added to your bag.';
+    if (bundleFeedback) bundleFeedback.innerHTML = 'Your 3-scent bundle + FREE Solid Perfume have been added to your bag. <a href="cart.html">Choose gift in bag →</a>';
     return;
   }
   const ugcBtn = e.target.closest('[data-ugc-open]');
@@ -840,6 +988,73 @@ if (availableTrack) {
     }
   ];
   availableTrack.innerHTML = `<div class="available-group">${marketplaces.map(m => `<a class="available-logo" href="${m.url}" target="_blank" rel="noopener noreferrer" aria-label="Search Scent Games on ${m.name}" title="Search Scent Games on ${m.name}">${m.svg}</a>`).join('')}</div>`;
+}
+
+const promisesTrack = document.querySelector('#promises-track');
+if (promisesTrack) {
+  const promises = [
+    {
+      top: '30% OIL',
+      bottom: 'EXTRAIT STRENGTH',
+      icon: `<path d="M12 3.5S6.5 9.8 6.5 14a5.5 5.5 0 0 0 11 0c0-4.2-5.5-10.5-5.5-10.5Z"/><path d="M9.8 14.5a2.2 2.2 0 0 0 2.2 2.2"/>`
+    },
+    {
+      top: 'HOMEGROWN',
+      bottom: 'BRAND',
+      icon: `<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z"/><path d="M12 16v-4.5c0-1.6 1.3-2.8 2.8-2.8 0 1.6-1.2 2.8-2.8 2.8Z"/><path d="M12 13.5c-1.5 0-2.6-1.1-2.6-2.6 1.5 0 2.6 1.1 2.6 2.6Z"/>`
+    },
+    {
+      top: 'ANIMAL',
+      bottom: 'CRUELTY-FREE',
+      icon: `<path d="M8.5 17.5c-2.2 0-3.5-1.5-3.5-3.4 0-2.3 2.1-4 4.7-4 1.4 0 2.6.5 3.6 1.4 1.2-2.2 3.2-3.5 5.3-3.5 1.4 0 2.4 1 2.4 2.3 0 1.1-.7 2-1.7 2.3.4.8.5 1.7.1 2.6-.6 1.4-2.2 2.3-4.2 2.3H8.5Z"/><path d="M14.2 10.6c-.4-2.8.5-5.6 1.8-6.4.9-.5 1.4.8.9 2.9-.3 1.3-.9 2.6-1.6 3.6"/><path d="M16.2 10.8c1.1-2.4 3.1-4.8 4.4-5 .8-.1.7 1.3-.4 3.1-.7 1.1-1.6 2-2.6 2.6"/>`
+    },
+    {
+      top: 'GENTLE',
+      bottom: 'ON SKIN',
+      icon: `<path d="M12 12.2s-3.6-2.2-3.6-4.8a2.2 2.2 0 0 1 3.6-1.6 2.2 2.2 0 0 1 3.6 1.6c0 2.6-3.6 4.8-3.6 4.8Z"/><path d="M4.5 16.5c1.5-1.2 3.2-1.5 4.8-.8l2.9 1.2c1 .4 2.2.4 3.2-.1l3.6-1.8a1.3 1.3 0 0 1 1.7.6 1.3 1.3 0 0 1-.5 1.7l-4.5 2.4a4.5 4.5 0 0 1-3.8.2l-5.6-2a1.4 1.4 0 0 1-1.8-1.4Z"/>`
+    },
+    {
+      top: 'WHO-GMP',
+      bottom: 'CERTIFIED',
+      icon: `<path d="M12 3.5 5.5 6v5c0 4.4 2.8 7.7 6.5 9 3.7-1.3 6.5-4.6 6.5-9V6L12 3.5Z"/><path d="m9.2 11.8 2 2 3.8-4"/>`
+    },
+    {
+      top: 'ISO 9001',
+      bottom: 'QUALITY',
+      icon: `<circle cx="12" cy="11" r="5.2"/><path d="m9.8 11 1.6 1.6 3-3.2"/><path d="M9.5 15.6 8.5 20l3.5-1.6L15.5 20l-1-4.4"/>`
+    },
+    {
+      top: 'LONG',
+      bottom: 'LASTING',
+      icon: `<circle cx="12" cy="12" r="7.5"/><path d="M12 8v4l2.8 2"/>`
+    },
+    {
+      top: 'SPANISH & FRENCH',
+      bottom: 'FORMULATION',
+      icon: `<circle cx="12" cy="12" r="7.5"/><path d="M4.8 10h14.4M4.8 14h14.4M12 4.5a11 11 0 0 1 0 15M12 4.5a11 11 0 0 0 0 15"/>`
+    }
+  ];
+
+  const stampHtml = (p, suffix) => `<span class="promise-stamp" title="${p.top} ${p.bottom}">
+    <svg viewBox="0 0 120 120" width="112" height="112" aria-label="${p.top} ${p.bottom}">
+      <defs>
+        <path id="pt-${suffix}" d="M 18,60 A 42,42 0 1,1 102,60"/>
+        <path id="pb-${suffix}" d="M 14,60 A 46,46 0 1,0 106,60"/>
+      </defs>
+      <circle cx="60" cy="60" r="56" fill="#fff" stroke="#1a1816" stroke-width="1.4"/>
+      <text fill="#1a1816" font-family="Arial,sans-serif" font-size="8.2" font-weight="700" letter-spacing="1.2">
+        <textPath href="#pt-${suffix}" startOffset="50%" text-anchor="middle">${p.top}</textPath>
+      </text>
+      <text fill="#1a1816" font-family="Arial,sans-serif" font-size="8.2" font-weight="700" letter-spacing="1.2">
+        <textPath href="#pb-${suffix}" startOffset="50%" text-anchor="middle">${p.bottom}</textPath>
+      </text>
+      <svg x="38" y="38" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1a1816" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${p.icon}</svg>
+    </svg>
+  </span>`;
+
+  const groupA = promises.map((p, i) => stampHtml(p, `a-${i}`)).join('');
+  const groupB = promises.map((p, i) => stampHtml(p, `b-${i}`)).join('');
+  promisesTrack.innerHTML = `<div class="promises-group">${groupA}</div><div class="promises-group" aria-hidden="true">${groupB}</div>`;
 }
 
 save(); renderBundle(); renderCart();
