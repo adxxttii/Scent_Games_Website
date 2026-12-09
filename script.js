@@ -19,7 +19,12 @@ const products = [
     price: 849,
     comparePrice: 1499,
     image: 'Amazon/Blue Drip/BLUE DRIP.jpg',
-    images: ['Amazon/Blue Drip/BLUE DRIP.jpg'],
+    hoverImage: 'Amazon/Blue Drip/h.jpeg',
+    images: [
+      'Amazon/Blue Drip/BLUE DRIP.jpg',
+      'Amazon/Blue Drip/h.jpeg',
+      'WhatsApp Image 2026-12-09 at 15.06.08 (3).jpeg'
+    ],
     amazonUrl: 'https://www.amazon.in/Luxury-Perfume-Lasting-Sporty-Tropical/dp/B0HFC8R2NC/ref=sr_1_7?crid=GWLJH72RHDTG&dib=eyJ2IjoiMSJ9.KXTzEoX8HfjmDVz3mbwJHunmoWSATcSAMoorwxraxoB13p5ayNw-9UapTlr8l6SaVEK0g7iG1CblwHtINL-WPNmuQn-Tm-NqHA2rzq5OjPfF7mvLW01-ShsDsfObJi-FAissL3NJXcgTFiTOgfx_XfidwZlM4pDF72uLfffahnLH6I7sdDYclgpSwVDIrRxLPt5LjrJxEZMOOHjffeQokx6G9Bs9X0NpFsHTY03iOh_sofdSnMazvL53Q-s1iwhIBH5Gra3R-XqEZhHY6bORZ-Uq2uM1PhUoq8B2nKEO_Ws.vj6bEJbj2AdbOFhEOWoURJcna5DoAj9a2cv0ubwlkmc&dib_tag=se&keywords=scent+games&qid=1796555797&sprefix=scent+game%2Caps%2C360&sr=8-7',
     flipkartUrl: 'https://www.flipkart.com/product/p/itme?pid=PERHTGW7RQPHXJ9W'
   },
@@ -43,8 +48,11 @@ const products = [
     price: 849,
     comparePrice: 1499,
     image: 'Amazon/Rich AF/1.png',
+    hoverImage: 'Amazon/Rich AF/h.jpeg',
     images: [
       'Amazon/Rich AF/1.png',
+      'Amazon/Rich AF/h.jpeg',
+      'WhatsApp Image 2026-12-09 at 15.06.08 (1).jpeg',
       'Amazon/Rich AF/2.png',
       'Amazon/Rich AF/3.png',
       'Amazon/Rich AF/8.png',
@@ -76,8 +84,11 @@ const products = [
     price: 949,
     comparePrice: 1499,
     image: 'Amazon/What IF/1.png',
+    hoverImage: 'Amazon/What IF/h.jpeg',
     images: [
       'Amazon/What IF/1.png',
+      'Amazon/What IF/h.jpeg',
+      'WhatsApp Image 2026-12-09 at 15.06.08.jpeg',
       'Amazon/What IF/2.png',
       'Amazon/What IF/3.png',
       'Amazon/What IF/8.png',
@@ -108,8 +119,11 @@ const products = [
     price: 899,
     comparePrice: 1499,
     image: 'Amazon/Lush Muse/1.png',
+    hoverImage: 'Amazon/Lush Muse/h.png',
     images: [
       'Amazon/Lush Muse/1.png',
+      'Amazon/Lush Muse/h.png',
+      'WhatsApp Image 2026-12-09 at 15.06.08 (2).jpeg',
       'Amazon/Lush Muse/2.png',
       'Amazon/Lush Muse/3.png',
       'Amazon/Lush Muse/8.png',
@@ -141,8 +155,12 @@ const products = [
     price: 849,
     comparePrice: 1499,
     image: 'Amazon/Vanillicious/1.png',
+    hoverImage: 'Amazon/Vanillicious/h.jpeg',
     images: [
       'Amazon/Vanillicious/1.png',
+      'Amazon/Vanillicious/h.jpeg',
+      'WhatsApp Image 2026-12-09 at 15.06.08 (5).jpeg',
+      'h.jpeg',
       'Amazon/Vanillicious/2.png',
       'Amazon/Vanillicious/3.png',
       'Amazon/Vanillicious/8.png',
@@ -174,8 +192,11 @@ const products = [
     price: 849,
     comparePrice: 1499,
     image: 'Amazon/Rouge Fantasy/1.png',
+    hoverImage: 'Amazon/Rouge Fantasy/h.jpeg',
     images: [
       'Amazon/Rouge Fantasy/1.png',
+      'Amazon/Rouge Fantasy/h.jpeg',
+      'WhatsApp Image 2026-12-09 at 15.06.08 (4).jpeg',
       'Amazon/Rouge Fantasy/2.png',
       'Amazon/Rouge Fantasy/3.png',
       'Amazon/Rouge Fantasy/8.png',
@@ -384,6 +405,19 @@ const money = p => p == null ? 'Price to be added' : new Intl.NumberFormat('en-I
 const discountPct = p => (p && typeof p.price === 'number' && typeof p.comparePrice === 'number' && p.comparePrice > p.price) ? Math.round((1 - p.price / p.comparePrice) * 100) : 0;
 const saveTag = p => { const d = discountPct(p); return d ? `<span class="tag save-tag">SAVE ${d}%</span>` : ''; };
 const priceHtml = p => `<span class="price-sale">${money(p.price)}</span>${p.comparePrice && p.comparePrice > p.price ? ` <s class="price-mrp">${money(p.comparePrice)}</s>` : ''}`;
+const marketplaceLogos = {
+  amazon: `<svg width="150" height="44" viewBox="0 0 150 44" fill="none" aria-hidden="true">
+    <text x="12" y="26" fill="#111111" font-family="Arial,sans-serif" font-size="28" font-weight="800" letter-spacing="-0.8">amazon</text>
+    <path d="M26 32C49 41 86 41 115 30" stroke="#FF9900" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M107 27L118 29.5L111 38" stroke="#FF9900" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`,
+  flipkart: `<svg width="156" height="44" viewBox="0 0 156 44" fill="none" aria-hidden="true">
+    <rect x="6" y="8" width="28" height="28" rx="6" fill="#FFE500"/>
+    <path d="M15 8V6C15 4.3 17.2 3 20 3C22.8 3 25 4.3 25 6V8" stroke="#2874F0" stroke-width="2.4" stroke-linecap="round"/>
+    <text x="14" y="29" fill="#2874F0" font-family="Arial,sans-serif" font-size="20" font-weight="900" font-style="italic">f</text>
+    <text x="41" y="29" fill="#2874F0" font-family="Arial,sans-serif" font-size="25" font-weight="800" font-style="italic" letter-spacing="-0.6">Flipkart</text>
+  </svg>`
+};
 const freeSolidOptions = products.filter(p => p.format === 'Solid Perfume' && p.id !== 'solid-perfume-pack-4');
 let bag = {};
 let freeGift = '';
@@ -427,7 +461,10 @@ function freeGiftCardsHtml(selectedId, attrName) {
     </button>`;
   }).join('');
 }
-function picture(p) { return p.image ? `<img src="${encodeURI(p.image)}" alt="${p.name}" loading="lazy">` : '<div class="placeholder">SG.</div>'; }
+function picture(p) {
+  if (!p.image) return '<div class="placeholder">SG.</div>';
+  return `<img class="img-main" src="${encodeURI(p.image)}" alt="${p.name}" loading="lazy">${p.hoverImage ? `<img class="img-hover" src="${encodeURI(p.hoverImage)}" alt="" aria-hidden="true" loading="lazy">` : ''}`;
+}
 function productCard(p) {
   return `<article class="product-card"><a class="product-image" href="product.html?id=${p.id}">${picture(p)}${saveTag(p)}</a><div class="product-info"><a href="product.html?id=${p.id}"><h3>${p.name}</h3></a><p class="pdp-card-note">${p.note}</p><p class="price-line">${priceHtml(p)}</p><button class="btn outline" data-buy="${p.id}">Add to bag</button></div></article>`;
 }
@@ -786,14 +823,8 @@ if (detail) {
         <div class="pdp-marketplaces" aria-label="Buy on marketplaces">
           <span class="pdp-option-label">Also available on</span>
           <div class="pdp-marketplace-btns">
-            <a class="pdp-mp-btn pdp-mp-amazon" href="${p.amazonUrl || `https://www.amazon.in/s?k=${encodeURIComponent(`Scent Games ${p.name}`)}`}" target="_blank" rel="noopener noreferrer">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><text x="4" y="15" fill="#111" font-family="Arial,sans-serif" font-size="14" font-weight="800">a</text><path d="M4 18.5c4.5 2.5 11.5 2.5 16 0" stroke="#FF9900" stroke-width="2" stroke-linecap="round"/></svg>
-              <span>Buy on Amazon</span>
-            </a>
-            <a class="pdp-mp-btn pdp-mp-flipkart" href="${p.flipkartUrl || `https://www.flipkart.com/search?q=${encodeURIComponent(`Scent Games ${p.name}`)}`}" target="_blank" rel="noopener noreferrer">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="4" fill="#FFE500"/><text x="8.5" y="17.5" fill="#2874F0" font-family="Arial,sans-serif" font-size="13" font-weight="900" font-style="italic">f</text></svg>
-              <span>Buy on Flipkart</span>
-            </a>
+            <a class="pdp-mp-btn" href="${p.amazonUrl || `https://www.amazon.in/s?k=${encodeURIComponent(`Scent Games ${p.name}`)}`}" target="_blank" rel="noopener noreferrer" aria-label="Buy ${p.name} on Amazon" title="Buy on Amazon">${marketplaceLogos.amazon}</a>
+            <a class="pdp-mp-btn" href="${p.flipkartUrl || `https://www.flipkart.com/search?q=${encodeURIComponent(`Scent Games ${p.name}`)}`}" target="_blank" rel="noopener noreferrer" aria-label="Buy ${p.name} on Flipkart" title="Buy on Flipkart">${marketplaceLogos.flipkart}</a>
           </div>
         </div>
 
@@ -967,25 +998,8 @@ document.querySelector('#newsletter')?.addEventListener('submit', e => { e.preve
 const availableTrack = document.querySelector('#available-track');
 if (availableTrack) {
   const marketplaces = [
-    {
-      name: 'Amazon',
-      url: 'https://www.amazon.in/s?k=scent+games+perfume',
-      svg: `<svg width="150" height="44" viewBox="0 0 150 44" fill="none" aria-hidden="true">
-        <text x="12" y="26" fill="#111111" font-family="Arial,sans-serif" font-size="28" font-weight="800" letter-spacing="-0.8">amazon</text>
-        <path d="M26 32C49 41 86 41 115 30" stroke="#FF9900" stroke-width="3.4" stroke-linecap="round"/>
-        <path d="M107 27L118 29.5L111 38" stroke="#FF9900" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>`
-    },
-    {
-      name: 'Flipkart',
-      url: 'https://www.flipkart.com/search?q=scent+games+perfume',
-      svg: `<svg width="156" height="44" viewBox="0 0 156 44" fill="none" aria-hidden="true">
-        <rect x="6" y="8" width="28" height="28" rx="6" fill="#FFE500"/>
-        <path d="M15 8V6C15 4.3 17.2 3 20 3C22.8 3 25 4.3 25 6V8" stroke="#2874F0" stroke-width="2.4" stroke-linecap="round"/>
-        <text x="14" y="29" fill="#2874F0" font-family="Arial,sans-serif" font-size="20" font-weight="900" font-style="italic">f</text>
-        <text x="41" y="29" fill="#2874F0" font-family="Arial,sans-serif" font-size="25" font-weight="800" font-style="italic" letter-spacing="-0.6">Flipkart</text>
-      </svg>`
-    }
+    { name: 'Amazon', url: 'https://www.amazon.in/s?k=scent+games+perfume', svg: marketplaceLogos.amazon },
+    { name: 'Flipkart', url: 'https://www.flipkart.com/search?q=scent+games+perfume', svg: marketplaceLogos.flipkart }
   ];
   availableTrack.innerHTML = `<div class="available-group">${marketplaces.map(m => `<a class="available-logo" href="${m.url}" target="_blank" rel="noopener noreferrer" aria-label="Search Scent Games on ${m.name}" title="Search Scent Games on ${m.name}">${m.svg}</a>`).join('')}</div>`;
 }
