@@ -80,13 +80,28 @@ h3 {
 }
 
 .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-size: 25px;
     font-weight: 900;
-    letter-spacing: -1.5px
+    letter-spacing: -1.5px;
+    line-height: 1
+}
+
+.logo:hover {
+    text-decoration: none
 }
 
 .logo img {
     max-width: 180px
+}
+
+.logo .logo-mark {
+    height: 30px;
+    width: auto;
+    display: block;
+    flex-shrink: 0
 }
 
 .desktop-nav,
@@ -127,16 +142,112 @@ h3 {
 }
 
 .hero {
-    display: grid;
-    place-items: center;
-    text-align: center;
-    background: radial-gradient(ellipse at 50% 40%, #f4e9d6 0%, var(--accent) 65%, #d5c3aa 100%);
-    min-height: 480px;
-    padding: 0
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background: #141210
 }
 
-.hero-copy {
-    max-width: 680px
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0
+}
+
+.hero-track {
+    display: flex;
+    width: 100%;
+    transition: transform .55s cubic-bezier(.22, .61, .36, 1)
+}
+
+.hero-slide {
+    min-width: 100%;
+    position: relative
+}
+
+.hero-banner-link {
+    display: block;
+    width: 100%;
+    line-height: 0
+}
+
+.hero-banner-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1776 / 886;
+    object-fit: cover;
+    display: block
+}
+
+.hero-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(250, 248, 243, .45);
+    background: rgba(34, 32, 30, .45);
+    color: #faf8f3;
+    font-size: 24px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background .2s, border-color .2s
+}
+
+.hero-arrow:hover {
+    background: rgba(34, 32, 30, .78);
+    border-color: #faf8f3
+}
+
+.hero-arrow.prev {
+    left: 16px
+}
+
+.hero-arrow.next {
+    right: 16px
+}
+
+.hero-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px
+}
+
+.hero-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(250, 248, 243, .45);
+    cursor: pointer;
+    transition: width .25s, background .25s
+}
+
+.hero-dot.is-active {
+    width: 24px;
+    background: #faf8f3
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .hero-track {
+        transition: none
+    }
 }
 
 .eyebrow {
@@ -669,6 +780,7 @@ footer a:hover {
     position: absolute;
     top: 10px;
     right: 10px;
+    z-index: 2;
     background: var(--ink);
     color: var(--paper);
     font-size: 11px;
@@ -735,6 +847,36 @@ footer a:hover {
     font-size: 13px;
     margin: 0;
     opacity: .85
+}
+
+.bundle-tiers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px
+}
+
+.bundle-tier {
+    font-size: 11px;
+    padding: 4px 9px;
+    border: 1px solid #bfb5a4;
+    background: var(--paper);
+    color: var(--ink);
+    opacity: .78
+}
+
+.bundle-tier.is-active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+    font-weight: bold;
+    opacity: 1
+}
+
+.cart-discount-row {
+    font-size: 15px;
+    padding: 14px 0;
+    margin-bottom: 0
 }
 
 .bundle-slots {
@@ -2027,7 +2169,12 @@ footer a:hover {
     }
 
     .logo {
-        font-size: 19px
+        font-size: 19px;
+        gap: 7px
+    }
+
+    .logo .logo-mark {
+        height: 23px
     }
 
     .actions {
@@ -2045,8 +2192,34 @@ footer a:hover {
     }
 
     .hero {
-        min-height: 340px;
         padding: 0
+    }
+
+    .hero-arrow {
+        width: 30px;
+        height: 30px;
+        font-size: 18px
+    }
+
+    .hero-arrow.prev {
+        left: 8px
+    }
+
+    .hero-arrow.next {
+        right: 8px
+    }
+
+    .hero-dots {
+        bottom: 10px
+    }
+
+    .hero-dot {
+        width: 6px;
+        height: 6px
+    }
+
+    .hero-dot.is-active {
+        width: 18px
     }
 
     .products,

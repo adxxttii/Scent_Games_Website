@@ -5,8 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scent Games | Play Your Scent</title>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="script.js?v=3" defer></script>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="script.js?v=7" defer></script>
 </head>
 
 <body>
@@ -17,18 +18,23 @@
       <summary>Menu</summary><a href="index.html">Home</a><a href="#products">Shop</a><a href="#bundle">Bundle</a><a href="#story">About</a>
     </details>
     <nav class="desktop-nav"><a href="index.html">Home</a><a href="#products">Shop</a><a href="#bundle">Bundle</a><a href="#story">About</a></nav>
-    <a class="logo" href="index.html">SCENT GAMES<span>.</span></a>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.png" alt="" aria-hidden="true"><span>SCENT GAMES<span>.</span></span></a>
     <div class="actions"><a href="#products">Search</a><a href="cart.html">Bag (<span data-count>0</span>)</a></div>
   </header>
   <main id="MainContent">
-    <!-- HERO: single-div hero banner -->
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">THE SIGNATURE COLLECTION</p>
-        <h1>Play Your Scent.</h1>
-        <p>A fragrance for every mood. Make every moment yours.</p>
-        <a class="btn" href="#products">Explore fragrances</a>
+    <!-- HERO: interactive banner carousel -->
+    <section class="hero" id="hero-carousel" aria-roledescription="carousel" aria-label="Featured fragrance banners">
+      <h1 class="sr-only">Scent Games — Play Your Scent</h1>
+      <div class="hero-track" id="hero-track">
+        <article class="hero-slide is-active">
+          <a class="hero-banner-link" href="product.html?id=rich-af" aria-label="Rich AF Extrait de Parfum">
+            <img class="hero-banner-img" src="Rich%20AF_Banner.png" alt="Rich AF Extrait de Parfum banner">
+          </a>
+        </article>
       </div>
+      <button class="hero-arrow prev" type="button" data-hero-prev aria-label="Previous slide">‹</button>
+      <button class="hero-arrow next" type="button" data-hero-next aria-label="Next slide">›</button>
+      <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Choose a slide"></div>
     </section>
     <section class="wrap discover-section" id="discover">
       <h2 class="center discover-heading">Discover Your Scent</h2>
@@ -51,7 +57,7 @@
           <h3>Woody</h3>
         </a>
         <a class="category" href="#products" data-filter="Floral">
-          <div class="category-art" style="background:#d7b2bc"><img src="assets/note-floral.svg" alt="Floral — Rose &amp; Botanicals" loading="lazy"></div>
+          <div class="category-art" style="background:#d7b2bc"><img src="assets/note-floral.jpg?v=2" alt="Floral — Rose &amp; Botanicals" loading="lazy"></div>
           <h3>Floral</h3>
         </a>
       </div>
@@ -60,22 +66,27 @@
       <div class="bundle-head center">
         <p class="eyebrow">PLAY YOUR WAY</p>
         <h2>Build your own bundle</h2>
-        <p class="section-sub">Pick any 3 fragrances to curate your signature trio and unlock 15% bundle savings.</p>
+        <p class="section-sub">Pick 3 to 5 fragrances to unlock 15% off on 3, 20% off on 4, and 25% off on 5.</p>
       </div>
       <div class="bundle-layout">
         <div class="bundle-grid" id="bundle-grid"></div>
         <aside class="bundle-summary" aria-label="Your custom bundle">
           <div class="bundle-summary-top">
-            <p class="eyebrow">YOUR TRIO</p>
+            <p class="eyebrow">YOUR CUSTOM BUNDLE</p>
             <h3>Custom Scent Bundle</h3>
-            <p class="bundle-status" id="bundle-status">Select 3 fragrances to complete your bundle</p>
+            <p class="bundle-status" id="bundle-status">Select 3 to 5 fragrances to unlock 15%–25% off</p>
+            <div class="bundle-tiers" id="bundle-tiers" aria-label="Bundle discount tiers">
+              <span class="bundle-tier" data-tier="3">3 scents · 15% off</span>
+              <span class="bundle-tier" data-tier="4">4 scents · 20% off</span>
+              <span class="bundle-tier" data-tier="5">5 scents · 25% off</span>
+            </div>
           </div>
           <div class="bundle-slots" id="bundle-slots"></div>
           <div class="bundle-totals">
-            <div class="bundle-row"><span>Bundle savings</span><strong id="bundle-discount">15% off on 3</strong></div>
-            <div class="bundle-row"><span>Bundle total</span><strong id="bundle-total">Select 3 scents</strong></div>
+            <div class="bundle-row"><span>Bundle savings</span><strong id="bundle-discount">15%–25% off (3–5 scents)</strong></div>
+            <div class="bundle-row"><span>Bundle total</span><strong id="bundle-total">Select at least 3 scents</strong></div>
           </div>
-          <button class="btn" id="bundle-add" type="button" disabled>Select 3 scents (0/3)</button>
+          <button class="btn" id="bundle-add" type="button" disabled>Select at least 3 scents (0/3)</button>
           <button class="btn outline bundle-clear" id="bundle-clear" type="button" hidden>Clear selection</button>
           <p class="bundle-feedback" id="bundle-feedback" aria-live="polite"></p>
         </aside>

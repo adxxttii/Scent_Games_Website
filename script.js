@@ -553,14 +553,17 @@ function setCatalogFilter(choice = 'all') {
   }
 }
 
-// Build Your Own Bundle (3-scent trio)
-const BUNDLE_SIZE = 3;
-const BUNDLE_DISCOUNT = 0.15;
+// Build Your Own Bundle (3 to 5 scents: 15% off on 3, +5% each up to 25% on 5)
+const BUNDLE_MIN = 3;
+const BUNDLE_MAX = 5;
+const bundleDiscountRate = n => n < BUNDLE_MIN ? 0 : Math.min(0.25, 0.15 + (Math.min(n, BUNDLE_MAX) - BUNDLE_MIN) * 0.05);
 let bundleSelection = [];
 const bundleProducts = products.filter(p => p.format === 'Extrait de Parfum');
 const bundleGrid = document.querySelector('#bundle-grid');
 const bundleSlots = document.querySelector('#bundle-slots');
 const bundleStatus = document.querySelector('#bundle-status');
+const bundleTiers = document.querySelector('#bundle-tiers');
+const bundleDiscountEl = document.querySelector('#bundle-discount');
 const bundleTotal = document.querySelector('#bundle-total');
 const bundleAddBtn = document.querySelector('#bundle-add');
 const bundleClearBtn = document.querySelector('#bundle-clear');
@@ -569,13 +572,16 @@ const bundleFeedback = document.querySelector('#bundle-feedback');
 function renderBundle() {
   if (!bundleGrid || !bundleSlots) return;
   const counts = bundleSelection.reduce((acc, id) => { acc[id] = (acc[id] || 0) + 1; return acc; }, {});
-  const full = bundleSelection.length >= BUNDLE_SIZE;
+  const len = bundleSelection.length;
+  const full = len >= BUNDLE_MAX;
+  const rate = bundleDiscountRate(len);
+  const pct = Math.round(rate * 100);
   bundleGrid.innerHTML = bundleProducts.map(p => {
     const count = counts[p.id] || 0;
     return `<article class="bundle-card${count ? ' is-selected' : ''}">
       <div class="bundle-thumb">
         ${picture(p)}
-        ${count ? `<span class="bundle-count-badge">${count} in trio</span>` : ''}
+        ${count ? `<span class="bundle-count-badge">${count} in bundle</span>` : ''}
       </div>
       <div class="bundle-meta">
         <h3>${p.name}</h3>
@@ -584,42 +590,69 @@ function renderBundle() {
       </div>
       <div class="bundle-actions">
         ${count ? `<button class="bundle-step" type="button" data-bundle-dec="${p.id}" aria-label="Remove one ${p.name}">−</button>` : ''}
-        <button class="btn outline" type="button" data-bundle-inc="${p.id}" ${full ? 'disabled' : ''}>${full ? 'Trio full' : '+ Add'}</button>
+        <button class="btn outline" type="button" data-bundle-inc="${p.id}" ${full ? 'disabled' : ''}>${full ? 'Max 5' : '+ Add'}</button>
       </div>
     </article>`;
   }).join('');
 
-  bundleSlots.innerHTML = Array.from({ length: BUNDLE_SIZE }, (_, i) => {
+  const slotCount = Math.max(BUNDLE_MIN, Math.min(BUNDLE_MAX, len + (len >= BUNDLE_MIN && len < BUNDLE_MAX ? 1 : 0)));
+  bundleSlots.innerHTML = Array.from({ length: slotCount }, (_, i) => {
     const id = bundleSelection[i];
     const p = products.find(item => item.id === id);
-    if (!p) return `<div class="bundle-slot"><span class="bundle-slot-empty">Slot ${i + 1} — Pick a scent</span></div>`;
+    if (!p) {
+      const nextTierPct = Math.round(bundleDiscountRate(i + 1) * 100);
+      const label = i < BUNDLE_MIN
+        ? `Slot ${i + 1} — Pick a scent`
+        : `Slot ${i + 1} (Optional) — Add for ${nextTierPct}% off`;
+      return `<div class="bundle-slot"><span class="bundle-slot-empty">${label}</span></div>`;
+    }
     return `<div class="bundle-slot filled">
       <div class="bundle-slot-info"><span class="bundle-swatch">${p.image ? `<img src="${encodeURI(p.image)}" alt="">` : 'SG.'}</span><strong>${p.name}</strong></div>
       <button class="bundle-remove" type="button" data-bundle-remove-idx="${i}" aria-label="Remove ${p.name} from slot ${i + 1}">×</button>
     </div>`;
   }).join('');
 
-  const remaining = BUNDLE_SIZE - bundleSelection.length;
-  if (bundleStatus) bundleStatus.textContent = remaining ? `Select ${remaining} more fragrance${remaining > 1 ? 's' : ''} to complete your bundle` : 'Trio complete — 15% bundle savings unlocked';
+  const remaining = Math.max(0, BUNDLE_MIN - len);
+  if (bundleStatus) {
+    if (remaining) {
+      bundleStatus.textContent = `Select ${remaining} more fragrance${remaining > 1 ? 's' : ''} to unlock 15% off (up to 25% on 5)`;
+    } else if (len < BUNDLE_MAX) {
+      bundleStatus.textContent = `${len} scents selected (${pct}% off unlocked) — add 1 more for ${pct + 5}% off`;
+    } else {
+      bundleStatus.textContent = `5 scents selected — maximum 25% bundle savings unlocked`;
+    }
+  }
+  if (bundleTiers) {
+    bundleTiers.querySelectorAll('[data-tier]').forEach(el => {
+      el.classList.toggle('is-active', Number(el.dataset.tier) === len);
+    });
+  }
+  if (bundleDiscountEl) {
+    if (remaining) bundleDiscountEl.textContent = '15%–25% off (3–5 scents)';
+    else if (len < BUNDLE_MAX) bundleDiscountEl.textContent = `${pct}% off (+5% on ${len + 1})`;
+    else bundleDiscountEl.textContent = '25% off (Max)';
+  }
   if (bundleTotal) {
     if (remaining) {
-      bundleTotal.textContent = 'Select 3 scents';
+      bundleTotal.textContent = `Select ${remaining} more scent${remaining > 1 ? 's' : ''}`;
     } else {
       const picked = bundleSelection.map(id => products.find(p => p.id === id));
       const allPriced = picked.every(p => p && typeof p.price === 'number');
       if (allPriced) {
         const subtotal = picked.reduce((sum, p) => sum + p.price, 0);
-        bundleTotal.innerHTML = `<s>${money(subtotal)}</s> ${money(subtotal * (1 - BUNDLE_DISCOUNT))}`;
+        bundleTotal.innerHTML = `<s>${money(subtotal)}</s> ${money(subtotal * (1 - rate))}`;
       } else {
-        bundleTotal.textContent = '15% off applied (price to be added)';
+        bundleTotal.textContent = `${pct}% off applied`;
       }
     }
   }
   if (bundleAddBtn) {
     bundleAddBtn.disabled = remaining > 0;
-    bundleAddBtn.textContent = remaining ? `Select ${BUNDLE_SIZE} scents (${bundleSelection.length}/${BUNDLE_SIZE})` : 'Add bundle to bag';
+    bundleAddBtn.textContent = remaining
+      ? `Select at least ${BUNDLE_MIN} scents (${len}/${BUNDLE_MIN})`
+      : `Add ${len}-scent bundle (${pct}% off) to bag`;
   }
-  if (bundleClearBtn) bundleClearBtn.hidden = bundleSelection.length === 0;
+  if (bundleClearBtn) bundleClearBtn.hidden = len === 0;
 }
 
 // UGC Community Grid & Modal
@@ -733,7 +766,6 @@ if (detail) {
   if (!p) {
     document.title = 'Scent Games | Fragrance Not Found';
     if (breadcrumb) breadcrumb.innerHTML = '<a href="index.html">Home</a> <span>/</span> <a href="index.html#products">Shop</a> <span>/</span> <span>Not found</span>';
-    const initialGift = freeGift || defaultGiftFor(p.id);
     detail.innerHTML = `<div class="pdp-empty">
       <p class="eyebrow">SCENT GAMES</p>
       <h1>Fragrance not found</h1>
@@ -747,10 +779,7 @@ if (detail) {
     const imgs = p.images && p.images.length ? p.images : (p.image ? [p.image] : []);
     const pairProduct = p.pairId ? products.find(item => item.id === p.pairId) : null;
     const views = imgs.length
-      ? [
-        ...imgs.map((src, i) => ({ id: String(i), src, label: `View ${i + 1}` })),
-        { id: 'mood', label: 'Profile' }
-      ]
+      ? imgs.map((src, i) => ({ id: String(i), src, label: `View ${i + 1}` }))
       : [
         { id: 'bottle', label: 'Signature' },
         { id: 'notes', label: 'Notes' },
@@ -830,10 +859,10 @@ if (detail) {
 
         <div class="pdp-bundle-banner">
           <div>
-            <strong>Play Your Way · Save 15%</strong>
-            <p>Mix any 3 signature Extrait bottles in our Build Your Own Trio.</p>
+            <strong>Play Your Way · Save 15%–25%</strong>
+            <p>Mix 3 to 5 Extrait bottles—15% off on 3, 20% on 4, and 25% on 5.</p>
           </div>
-          <a class="btn outline" href="index.html#bundle">Build trio</a>
+          <a class="btn outline" href="index.html#bundle">Build bundle</a>
         </div>
 
         <div class="pdp-accordions">
@@ -943,6 +972,12 @@ function renderCart() {
   }
   const giftProduct = freeSolidOptions.find(g => g.id === freeGift);
   const subtotal = items.reduce((sum, p) => sum + (p.price || 0) * bag[p.id], 0);
+  const extraitItems = items.filter(p => p.format === 'Extrait de Parfum');
+  const extraitCount = extraitItems.reduce((sum, p) => sum + bag[p.id], 0);
+  const extraitSubtotal = extraitItems.reduce((sum, p) => sum + (p.price || 0) * bag[p.id], 0);
+  const bundleRate = bundleDiscountRate(extraitCount);
+  const bundleSavings = Math.round(extraitSubtotal * bundleRate);
+  const finalTotal = subtotal - bundleSavings;
   el.innerHTML = items.map(p => `<div class="cart-row">${p.image ? `<a class="cart-thumb" href="product.html?id=${p.id}"><img src="${encodeURI(p.image)}" alt="${p.name}"></a>` : ''}<div><a href="product.html?id=${p.id}"><h3>${p.name}</h3></a><p class="price-line">${priceHtml(p)} × ${bag[p.id]} = <strong>${money((p.price || 0) * bag[p.id])}</strong></p><button class="btn outline" data-remove="${p.id}">Remove one</button></div></div>`).join('')
     + (giftProduct ? `<div class="cart-row cart-gift-row">
         <a class="cart-thumb" href="product.html?id=${giftProduct.id}"><img src="${encodeURI(giftProduct.image)}" alt="${giftProduct.name}"></a>
@@ -962,7 +997,8 @@ function renderCart() {
         </div>
         <div class="gift-grid">${freeGiftCardsHtml(freeGift, 'data-cart-gift')}</div>
       </div>`
-    + `<div class="cart-summary"><span>Subtotal (incl. free solid perfume)</span><strong>${money(subtotal)}</strong></div>`;
+    + (bundleSavings > 0 ? `<div class="cart-summary cart-discount-row"><span>Bundle discount (${Math.round(bundleRate * 100)}% off on ${extraitCount} Extraits)</span><strong>−${money(bundleSavings)}</strong></div>` : '')
+    + `<div class="cart-summary"><span>Subtotal (incl. free solid perfume)</span><strong>${bundleSavings > 0 ? `<s class="price-mrp">${money(subtotal)}</s> ${money(finalTotal)}` : money(subtotal)}</strong></div>`;
 }
 document.addEventListener('click', e => {
   const cartGiftBtn = e.target.closest('[data-cart-gift]');
@@ -973,19 +1009,21 @@ document.addEventListener('click', e => {
   if (catalogBtn) { setCatalogFilter(catalogBtn.dataset.catalogFilter); return; }
   if (e.target.closest('#show-all-products')) { renderProducts(activeFilter, !showAllProducts); return; }
   const inc = e.target.closest('[data-bundle-inc]');
-  if (inc && bundleSelection.length < BUNDLE_SIZE) { bundleSelection.push(inc.dataset.bundleInc); if (bundleFeedback) bundleFeedback.textContent = ''; renderBundle(); return; }
+  if (inc && bundleSelection.length < BUNDLE_MAX) { bundleSelection.push(inc.dataset.bundleInc); if (bundleFeedback) bundleFeedback.textContent = ''; renderBundle(); return; }
   const dec = e.target.closest('[data-bundle-dec]');
   if (dec) { const idx = bundleSelection.lastIndexOf(dec.dataset.bundleDec); if (idx > -1) bundleSelection.splice(idx, 1); if (bundleFeedback) bundleFeedback.textContent = ''; renderBundle(); return; }
   const remIdx = e.target.closest('[data-bundle-remove-idx]');
   if (remIdx) { bundleSelection.splice(Number(remIdx.dataset.bundleRemoveIdx), 1); if (bundleFeedback) bundleFeedback.textContent = ''; renderBundle(); return; }
   if (e.target.closest('#bundle-clear')) { bundleSelection = []; if (bundleFeedback) bundleFeedback.textContent = ''; renderBundle(); return; }
-  if (e.target.closest('#bundle-add') && bundleSelection.length === BUNDLE_SIZE) {
+  if (e.target.closest('#bundle-add') && bundleSelection.length >= BUNDLE_MIN && bundleSelection.length <= BUNDLE_MAX) {
+    const addedLen = bundleSelection.length;
+    const addedPct = Math.round(bundleDiscountRate(addedLen) * 100);
     bundleSelection.forEach(id => { bag[id] = (bag[id] || 0) + 1; });
     if (!freeGift) freeGift = defaultGiftFor(bundleSelection[0]);
     save();
     bundleSelection = [];
     renderBundle();
-    if (bundleFeedback) bundleFeedback.innerHTML = 'Your 3-scent bundle + FREE Solid Perfume have been added to your bag. <a href="cart.html">Choose gift in bag →</a>';
+    if (bundleFeedback) bundleFeedback.innerHTML = `Your ${addedLen}-scent bundle (${addedPct}% off) + FREE Solid Perfume have been added to your bag. <a href="cart.html">View bag →</a>`;
     return;
   }
   const ugcBtn = e.target.closest('[data-ugc-open]');
@@ -1023,11 +1061,6 @@ if (promisesTrack) {
       icon: `<path d="M8.5 17.5c-2.2 0-3.5-1.5-3.5-3.4 0-2.3 2.1-4 4.7-4 1.4 0 2.6.5 3.6 1.4 1.2-2.2 3.2-3.5 5.3-3.5 1.4 0 2.4 1 2.4 2.3 0 1.1-.7 2-1.7 2.3.4.8.5 1.7.1 2.6-.6 1.4-2.2 2.3-4.2 2.3H8.5Z"/><path d="M14.2 10.6c-.4-2.8.5-5.6 1.8-6.4.9-.5 1.4.8.9 2.9-.3 1.3-.9 2.6-1.6 3.6"/><path d="M16.2 10.8c1.1-2.4 3.1-4.8 4.4-5 .8-.1.7 1.3-.4 3.1-.7 1.1-1.6 2-2.6 2.6"/>`
     },
     {
-      top: 'GENTLE',
-      bottom: 'ON SKIN',
-      icon: `<path d="M12 12.2s-3.6-2.2-3.6-4.8a2.2 2.2 0 0 1 3.6-1.6 2.2 2.2 0 0 1 3.6 1.6c0 2.6-3.6 4.8-3.6 4.8Z"/><path d="M4.5 16.5c1.5-1.2 3.2-1.5 4.8-.8l2.9 1.2c1 .4 2.2.4 3.2-.1l3.6-1.8a1.3 1.3 0 0 1 1.7.6 1.3 1.3 0 0 1-.5 1.7l-4.5 2.4a4.5 4.5 0 0 1-3.8.2l-5.6-2a1.4 1.4 0 0 1-1.8-1.4Z"/>`
-    },
-    {
       top: 'WHO-GMP',
       bottom: 'CERTIFIED',
       icon: `<path d="M12 3.5 5.5 6v5c0 4.4 2.8 7.7 6.5 9 3.7-1.3 6.5-4.6 6.5-9V6L12 3.5Z"/><path d="m9.2 11.8 2 2 3.8-4"/>`
@@ -1041,11 +1074,6 @@ if (promisesTrack) {
       top: 'LONG',
       bottom: 'LASTING',
       icon: `<circle cx="12" cy="12" r="7.5"/><path d="M12 8v4l2.8 2"/>`
-    },
-    {
-      top: 'SPANISH & FRENCH',
-      bottom: 'FORMULATION',
-      icon: `<circle cx="12" cy="12" r="7.5"/><path d="M4.8 10h14.4M4.8 14h14.4M12 4.5a11 11 0 0 1 0 15M12 4.5a11 11 0 0 0 0 15"/>`
     }
   ];
 
@@ -1069,6 +1097,87 @@ if (promisesTrack) {
   const groupA = promises.map((p, i) => stampHtml(p, `a-${i}`)).join('');
   const groupB = promises.map((p, i) => stampHtml(p, `b-${i}`)).join('');
   promisesTrack.innerHTML = `<div class="promises-group">${groupA}</div><div class="promises-group" aria-hidden="true">${groupB}</div>`;
+}
+
+const heroCarousel = document.querySelector('#hero-carousel');
+const heroTrack = document.querySelector('#hero-track');
+const heroDots = document.querySelector('#hero-dots');
+if (heroCarousel && heroTrack && heroDots) {
+  const heroBanners = [
+    { id: 'rich-af', name: 'Rich AF', img: 'Rich AF_Banner.png' },
+    { id: 'blue-drip', name: 'Blue Drip', img: 'Blue Drip_BANNER (1).png' },
+    { id: 'lush-muse', name: 'Lush Muse', img: 'Lush Muse_BANNER.png' },
+    { id: 'vanillicious', name: 'Vanillicious', img: 'Vanillicious_BANNER.png' },
+    { id: 'what-if', name: 'What If', img: 'What If_BANNER.png' }
+  ];
+  const slides = heroBanners.map(b => {
+    const p = products.find(item => item.id === b.id);
+    return {
+      id: b.id,
+      title: p ? p.name : b.name,
+      href: `product.html?id=${b.id}`,
+      img: b.img,
+      alt: `${p ? p.name : b.name} Extrait de Parfum banner`
+    };
+  });
+
+  if (slides.length) {
+    heroTrack.innerHTML = slides.map((s, i) => `<article class="hero-slide${i === 0 ? ' is-active' : ''}" aria-hidden="${i === 0 ? 'false' : 'true'}">
+      <a class="hero-banner-link" href="${s.href}" aria-label="Shop ${s.title}">
+        <img class="hero-banner-img" src="${encodeURI(s.img)}" alt="${s.alt}">
+      </a>
+    </article>`).join('');
+
+    heroDots.innerHTML = slides.map((s, i) => `<button class="hero-dot${i === 0 ? ' is-active' : ''}" type="button" data-hero-dot="${i}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" aria-label="Slide ${i + 1}: ${s.title}"></button>`).join('');
+
+    let heroIdx = 0;
+    let heroTimer = null;
+    const goHero = nextIdx => {
+      heroIdx = (nextIdx + slides.length) % slides.length;
+      heroTrack.style.transform = `translateX(-${heroIdx * 100}%)`;
+      heroTrack.querySelectorAll('.hero-slide').forEach((el, i) => {
+        const on = i === heroIdx;
+        el.classList.toggle('is-active', on);
+        el.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+      heroDots.querySelectorAll('.hero-dot').forEach((dot, i) => {
+        const on = i === heroIdx;
+        dot.classList.toggle('is-active', on);
+        dot.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    };
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stopHero = () => { if (heroTimer) { clearInterval(heroTimer); heroTimer = null; } };
+    const startHero = () => {
+      stopHero();
+      if (!reduceMotion && slides.length > 1) heroTimer = setInterval(() => goHero(heroIdx + 1), 2000);
+    };
+
+    heroCarousel.addEventListener('click', e => {
+      if (e.target.closest('[data-hero-prev]')) { goHero(heroIdx - 1); startHero(); return; }
+      if (e.target.closest('[data-hero-next]')) { goHero(heroIdx + 1); startHero(); return; }
+      const dot = e.target.closest('[data-hero-dot]');
+      if (dot) { goHero(Number(dot.dataset.heroDot)); startHero(); }
+    });
+    heroCarousel.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { goHero(heroIdx - 1); startHero(); }
+      if (e.key === 'ArrowRight') { goHero(heroIdx + 1); startHero(); }
+    });
+    heroCarousel.addEventListener('mouseenter', stopHero);
+    heroCarousel.addEventListener('mouseleave', startHero);
+    heroCarousel.addEventListener('focusin', stopHero);
+    heroCarousel.addEventListener('focusout', startHero);
+
+    let touchStartX = 0;
+    heroCarousel.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    heroCarousel.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) { goHero(dx < 0 ? heroIdx + 1 : heroIdx - 1); startHero(); }
+    }, { passive: true });
+
+    startHero();
+  }
 }
 
 save(); renderBundle(); renderCart();
