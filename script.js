@@ -18,12 +18,15 @@ const products = [
     gradient: 'linear-gradient(155deg,#a9c4ca 0%,#638690 55%,#2e454d 100%)',
     price: 849,
     comparePrice: 1499,
-    image: 'Amazon/Blue Drip/BLUE DRIP.jpg',
-    hoverImage: 'Amazon/Blue Drip/h.jpeg',
+    image: 'Amazon/BL (Unzipped Files)/1.png',
+    hoverImage: 'Amazon/BL (Unzipped Files)/6.png',
     images: [
-      'Amazon/Blue Drip/BLUE DRIP.jpg',
-      'Amazon/Blue Drip/h.jpeg',
-      'WhatsApp Image 2026-12-09 at 15.06.08 (3).jpeg'
+      'Amazon/BL (Unzipped Files)/1.png',
+      'Amazon/BL (Unzipped Files)/6.png',
+      'Amazon/BL (Unzipped Files)/3.png',
+      'Amazon/BL (Unzipped Files)/2.png',
+      'Amazon/BL (Unzipped Files)/4.png',
+      'Amazon/BL (Unzipped Files)/5.png'
     ],
     amazonUrl: 'https://www.amazon.in/Luxury-Perfume-Lasting-Sporty-Tropical/dp/B0HFC8R2NC/ref=sr_1_7?crid=GWLJH72RHDTG&dib=eyJ2IjoiMSJ9.KXTzEoX8HfjmDVz3mbwJHunmoWSATcSAMoorwxraxoB13p5ayNw-9UapTlr8l6SaVEK0g7iG1CblwHtINL-WPNmuQn-Tm-NqHA2rzq5OjPfF7mvLW01-ShsDsfObJi-FAissL3NJXcgTFiTOgfx_XfidwZlM4pDF72uLfffahnLH6I7sdDYclgpSwVDIrRxLPt5LjrJxEZMOOHjffeQokx6G9Bs9X0NpFsHTY03iOh_sofdSnMazvL53Q-s1iwhIBH5Gra3R-XqEZhHY6bORZ-Uq2uM1PhUoq8B2nKEO_Ws.vj6bEJbj2AdbOFhEOWoURJcna5DoAj9a2cv0ubwlkmc&dib_tag=se&keywords=scent+games&qid=1796555797&sprefix=scent+game%2Caps%2C360&sr=8-7',
     flipkartUrl: ''
