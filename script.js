@@ -371,16 +371,20 @@ const ugcPosts = [
     caption: 'Morning routine featuring Blue Drip for crisp, clean energy all day.',
     productId: 'blue-drip',
     gradient: 'linear-gradient(160deg,#7b9aa2,#395058)',
+    video: 'BD_Creative_Video.mp4',
+    poster: 'Amazon/BL (Unzipped Files)/6.png',
     image: ''
   },
   {
     id: 'ugc-2',
     handle: '@kabir.edit',
-    type: 'Photo',
+    type: 'Reel',
     quote: '“Warm, sweet without being heavy — my new cold-weather staple.”',
     caption: 'Layering Vanillicious over cedarwood oil for an effortless evening trail.',
     productId: 'vanillicious',
     gradient: 'linear-gradient(160deg,#cbb289,#735b3d)',
+    video: 'VAN_Creative_Video.mp4',
+    poster: 'Amazon/Vanillicious/h.jpeg',
     image: ''
   },
   {
@@ -391,16 +395,20 @@ const ugcPosts = [
     caption: 'Date-night rotation: Rich AF paired with minimal gold and silk.',
     productId: 'rich-af',
     gradient: 'linear-gradient(160deg,#9c7c5e,#453427)',
+    video: 'RF_CREATIVE_VIDEO.mp4',
+    poster: 'Amazon/Rich AF/h.jpeg',
     image: ''
   },
   {
     id: 'ugc-4',
     handle: '@rohan_vibes',
-    type: 'Photo',
-    quote: '“Soft floral with an edge. Bottle stays in my carry-on.”',
-    caption: 'Weekend getaway essentials anchored by Lush Muse.',
-    productId: 'lush-muse',
-    gradient: 'linear-gradient(160deg,#c1909e,#673f4b)',
+    type: 'Reel',
+    quote: '“Creamy vanilla bean and cacao — warm, effortless, and never overpowering.”',
+    caption: 'Vanillicious Extrait in warm evening light, crafted for 9–11 hour wear.',
+    productId: 'vanillicious',
+    gradient: 'linear-gradient(160deg,#cbb289,#735b3d)',
+    video: 'VAN_Creative_Video(2).mp4',
+    poster: 'h.jpeg',
     image: ''
   }
 ];
@@ -661,8 +669,15 @@ function renderBundle() {
 // UGC Community Grid & Modal
 const ugcGrid = document.querySelector('#ugc-grid');
 const ugcModal = document.querySelector('#ugc-modal');
-function renderUgcVisual(post) {
-  if (post.image) return `<img src="${post.image}" alt="Community post by ${post.handle}">`;
+function renderUgcVisual(post, inModal = false) {
+  if (post.video) {
+    const posterAttr = post.poster ? ` poster="${encodeURI(post.poster)}"` : '';
+    const videoAttrs = inModal
+      ? 'autoplay controls playsinline loop'
+      : 'autoplay muted loop playsinline preload="metadata"';
+    return `<video src="${encodeURI(post.video)}"${posterAttr} ${videoAttrs}></video>`;
+  }
+  if (post.image) return `<img src="${encodeURI(post.image)}" alt="Community post by ${post.handle}">`;
   return `<div class="ugc-art" style="background:${post.gradient}">
     <span class="ugc-badge">${post.type}</span>
     <span class="ugc-art-quote">${post.quote}</span>
@@ -674,7 +689,6 @@ if (ugcGrid) {
     return `<article class="ugc-card">
       <button class="ugc-media" type="button" data-ugc-open="${post.id}" aria-label="View post by ${post.handle}">
         ${renderUgcVisual(post)}
-        <span class="ugc-handle">${post.handle}</span>
       </button>
       <div class="ugc-body">
         <p class="ugc-caption">${post.caption}</p>
@@ -689,10 +703,9 @@ function openUgcModal(id) {
   if (!post) return;
   const p = products.find(item => item.id === post.productId);
   ugcModal.innerHTML = `<div class="ugc-modal-inner">
-    <div class="ugc-modal-media">${renderUgcVisual(post)}</div>
+    <div class="ugc-modal-media">${renderUgcVisual(post, true)}</div>
     <div class="ugc-modal-copy">
       <button class="ugc-modal-close" type="button" data-ugc-close aria-label="Close post">×</button>
-      <p class="eyebrow">${post.handle} · ${post.type}</p>
       <h3>${post.quote}</h3>
       <p>${post.caption}</p>
       ${p ? `<div class="ugc-modal-actions">
@@ -704,8 +717,13 @@ function openUgcModal(id) {
   if (typeof ugcModal.showModal === 'function') ugcModal.showModal();
   else ugcModal.setAttribute('open', '');
 }
+function stopUgcModalVideo() {
+  ugcModal?.querySelectorAll('video').forEach(v => v.pause());
+}
+ugcModal?.addEventListener('close', stopUgcModalVideo);
 ugcModal?.addEventListener('click', e => {
   if (e.target === ugcModal || e.target.closest('[data-ugc-close]')) {
+    stopUgcModalVideo();
     if (typeof ugcModal.close === 'function') ugcModal.close();
     else ugcModal.removeAttribute('open');
   }
@@ -760,7 +778,6 @@ if (detail) {
   const breadcrumb = document.querySelector('#product-breadcrumb');
   const switcher = document.querySelector('#product-switcher');
   const relatedEl = document.querySelector('#related-products');
-  const pdpUgcEl = document.querySelector('#product-ugc');
 
   if (switcher) {
     switcher.innerHTML = products.map(item => `<a class="pdp-pill${p && item.id === p.id ? ' is-active' : ''}" href="product.html?id=${item.id}">${item.name}</a>`).join('');
@@ -936,27 +953,6 @@ if (detail) {
         if (fb) fb.innerHTML = `Added ${qty} × ${p.name} (${activeSize})${giftProduct ? ` + FREE ${giftProduct.name}` : ''} to your bag. <a href="cart.html">View bag →</a>`;
       }
     });
-
-    if (pdpUgcEl) {
-      const matchingPosts = ugcPosts.filter(post => post.productId === p.id);
-      const postsToShow = matchingPosts.length ? matchingPosts : ugcPosts.slice(0, 2);
-      pdpUgcEl.innerHTML = `<div class="pdp-ugc-head">
-        <div>
-          <p class="eyebrow">COMMUNITY NOTES</p>
-          <h2>${matchingPosts.length ? `Seen wearing ${p.name}` : 'From the Scent Games community'}</h2>
-        </div>
-        <a class="btn outline" href="index.html#ugc">View all posts</a>
-      </div>
-      <div class="pdp-ugc-list">
-        ${postsToShow.map(post => `<article class="pdp-ugc-card">
-          <div class="pdp-ugc-media">${renderUgcVisual(post)}</div>
-          <div class="pdp-ugc-copy">
-            <p class="eyebrow">${post.handle}</p>
-            <p>${post.caption}</p>
-          </div>
-        </article>`).join('')}
-      </div>`;
-    }
   }
 
   if (relatedEl) {
@@ -1154,7 +1150,7 @@ if (heroCarousel && heroTrack && heroDots) {
     const stopHero = () => { if (heroTimer) { clearInterval(heroTimer); heroTimer = null; } };
     const startHero = () => {
       stopHero();
-      if (!reduceMotion && slides.length > 1) heroTimer = setInterval(() => goHero(heroIdx + 1), 2000);
+      if (!reduceMotion && slides.length > 1) heroTimer = setInterval(() => goHero(heroIdx + 1), 3000);
     };
 
     heroCarousel.addEventListener('click', e => {
@@ -1183,4 +1179,440 @@ if (heroCarousel && heroTrack && heroDots) {
   }
 }
 
+const blogPosts = [
+  {
+    id: 'extrait-30-percent',
+    category: 'Ingredients',
+    readTime: '3 min read',
+    title: 'Why 30% Oil Extrait de Parfum Outlasts Standard Sprays',
+    excerpt: 'Most everyday fragrances stop at 10–15% perfume oil. Here is why Extrait strength clings cleanly for 8 to 12 hours.',
+    productId: 'rich-af',
+    image: 'Amazon/Rich AF/h.jpeg',
+    body: [
+      'Concentration shapes everything from opening projection to how a scent settles eight hours later. Eau de Toilette formulas dilute aromatic oils quickly with alcohol, which flashes off fast in humid weather.',
+      'Every Scent Games EDP bottle—including Rich AF, Blue Drip, What If, Lush Muse, Vanillicious, and Rouge Fantasy—is compounded at 30% Extrait de Parfum oil concentration so the heart and woody base notes linger comfortably on warm pulse points.'
+    ]
+  },
+  {
+    id: 'layering-edp-and-solid',
+    category: 'Layering',
+    readTime: '4 min read',
+    title: 'How to Layer Solid Perfume Balms With Your Signature EDP',
+    excerpt: 'Combine pocket-sized solid balms with full bottles to lock moisture onto pulse points and tailor your trail from day to night.',
+    productId: 'vanillicious',
+    image: 'Amazon/Vanillicious/h.jpeg',
+    body: [
+      'Because solid perfumes sit in a skin-hugging wax and oil base, applying a dab of Vanillicious or Rich AF Solid Perfume first creates an anchor for your spray fragrance.',
+      'Try starting with Vanillicious Solid Perfume on your wrists and collarbones, then misting Lush Muse or Rich AF over top—the creamy vanilla softens sharp spices while extending overall wear.'
+    ]
+  },
+  {
+    id: 'finding-your-fragrance-family',
+    category: 'Fragrance Guide',
+    readTime: '4 min read',
+    title: 'Fresh, Floral, Vanilla or Woody: Picking a Mood for Every Hour',
+    excerpt: 'Not sure where to start? Match each Scent Games note family to morning routines, workdays, and late-night plans.',
+    productId: 'lush-muse',
+    image: 'Amazon/Lush Muse/h.png',
+    body: [
+      'Crisp Citrus & Marine profiles like Blue Drip and Vetiver-Cardamom What If cut through heat effortlessly for mornings and active days.',
+      'For softer daytime polish, reach for Lush Muse with Bulgarian Rose and White Freesia; when evening calls for depth, Rich AF (oud and saffron) or Vanillicious (vanilla bean and cacao) bring warmth.'
+    ]
+  },
+  {
+    id: 'coastal-citrus-blue-drip',
+    category: 'Fragrance Guide',
+    readTime: '3 min read',
+    title: 'Inside Blue Drip: Bergamot, Sea Salt & Driftwood Freshness',
+    excerpt: 'A closer look at how cold-pressed citrus and clean mineral musk create an effortless unisex daily staple.',
+    productId: 'blue-drip',
+    image: 'Amazon/BL (Unzipped Files)/6.png',
+    body: [
+      'Blue Drip opens bright with bergamot, crushed mint, and sea salt before drying down into marine lavender and driftwood.',
+      'Mist twice on pulse points right after a morning shower to let the mineral musk warm into skin, or pair it with a woody base for evening contrast.'
+    ]
+  },
+  {
+    id: 'solid-perfume-travel-ritual',
+    category: 'Layering',
+    readTime: '3 min read',
+    title: 'Pocket-Sized Craft: Why Solid Perfume Belongs in Every Carry-On',
+    excerpt: 'TSA-friendly, zero-spill fragrance balms designed for quick touch-ups before meetings, flights, and dinners.',
+    productId: 'what-if',
+    image: 'Amazon/What IF/h.jpeg',
+    body: [
+      'Glass atomizers are not always convenient on the move. Solid balms in Rich AF, What If, Vanillicious, and Rouge Fantasy slip straight into a pocket or small clutch.',
+      'Swipe lightly behind the ears and on inner wrists whenever you want a focused refresh without overpowering a crowded room.'
+    ]
+  },
+  {
+    id: 'rouge-fantasy-notes',
+    category: 'Ingredients',
+    readTime: '3 min read',
+    title: 'Inside Rouge Fantasy: Black Cherry, Saffron & Resinous Cedar',
+    excerpt: 'Explore the bold contrast between dark cherry brightness and smoky amberwood in our unisex statement bottle.',
+    productId: 'rouge-fantasy',
+    image: 'Amazon/Rouge Fantasy/h.jpeg',
+    body: [
+      'Rouge Fantasy balances juicy black cherry and saffron jasmine at the top with fir resin, peony, spun sugar, and cedar in the dry-down.',
+      'Because the Extrait concentration projects strongly, one to two sprays on pulse points create a long-lasting, hypnotic trail well into midnight.'
+    ]
+  }
+];
+
+const blogGrid = document.querySelector('#blog-grid');
+const blogModal = document.querySelector('#blog-modal');
+if (blogGrid) {
+  let activeBlogCategory = 'all';
+  const renderBlog = () => {
+    const visible = activeBlogCategory === 'all'
+      ? blogPosts
+      : blogPosts.filter(post => post.category === activeBlogCategory);
+    blogGrid.innerHTML = visible.map(post => {
+      const linked = products.find(p => p.id === post.productId);
+      return `<article class="blog-card">
+        <div class="blog-card-media"><img src="${encodeURI(post.image)}" alt="${post.title}" loading="lazy"></div>
+        <div class="blog-card-body">
+          <div class="blog-meta"><span>${post.category}</span><span>${post.readTime}</span></div>
+          <h2>${post.title}</h2>
+          <p class="blog-excerpt">${post.excerpt}</p>
+          <div class="blog-card-footer">
+            <button class="blog-read-btn" type="button" data-blog-open="${post.id}">Read article</button>
+            ${linked ? `<a href="product.html?id=${linked.id}">${linked.name} →</a>` : ''}
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+  };
+
+  document.querySelector('#blog-filters')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-blog-filter]');
+    if (!btn) return;
+    activeBlogCategory = btn.dataset.blogFilter;
+    document.querySelectorAll('[data-blog-filter]').forEach(el => {
+      const on = el === btn;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderBlog();
+  });
+
+  if (blogModal) {
+    blogGrid.addEventListener('click', e => {
+      const trigger = e.target.closest('[data-blog-open]');
+      if (!trigger) return;
+      const post = blogPosts.find(item => item.id === trigger.dataset.blogOpen);
+      if (!post) return;
+      const linked = products.find(p => p.id === post.productId);
+      blogModal.innerHTML = `<div class="ugc-modal-inner">
+        <div class="ugc-modal-media"><img src="${encodeURI(post.image)}" alt="${post.title}"></div>
+        <div class="ugc-modal-copy">
+          <button class="ugc-modal-close" type="button" aria-label="Close">×</button>
+          <p class="eyebrow">${post.category} · ${post.readTime}</p>
+          <h3>${post.title}</h3>
+          <div class="blog-modal-paragraphs">${post.body.map(para => `<p>${para}</p>`).join('')}</div>
+          <div class="ugc-modal-actions">
+            ${linked ? `<a class="btn" href="product.html?id=${linked.id}">Shop ${linked.name}</a>` : ''}
+            <a class="btn outline" href="index.html#bundle">Build a Bundle</a>
+          </div>
+        </div>
+      </div>`;
+      blogModal.showModal();
+    });
+
+    blogModal.addEventListener('click', e => {
+      if (e.target === blogModal || e.target.closest('.ugc-modal-close')) blogModal.close();
+    });
+  }
+
+  renderBlog();
+}
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const AUTH_USER_KEY = 'sg-user';
+const AUTH_ACCOUNTS_KEY = 'sg-accounts';
+let currentUser = null;
+let savedAccounts = {};
+try {
+  currentUser = JSON.parse(localStorage.getItem(AUTH_USER_KEY) || 'null');
+  savedAccounts = JSON.parse(localStorage.getItem(AUTH_ACCOUNTS_KEY) || '{}');
+} catch { }
+
+function syncAuthUi() {
+  document.querySelectorAll('[data-auth-open]').forEach(btn => {
+    if (currentUser && currentUser.name) {
+      const shortName = currentUser.name.trim().split(/\s+/)[0].slice(0, 12);
+      btn.textContent = `Hi, ${shortName}`;
+      btn.classList.add('is-signed-in');
+      btn.setAttribute('aria-label', `Account (${currentUser.name})`);
+    } else {
+      btn.textContent = 'Login';
+      btn.classList.remove('is-signed-in');
+      btn.setAttribute('aria-label', 'Login or create account');
+    }
+  });
+}
+
+function setAuthUser(user) {
+  currentUser = user;
+  try {
+    if (user) localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user));
+    else localStorage.removeItem(AUTH_USER_KEY);
+  } catch { }
+  syncAuthUi();
+}
+
+let authModal = document.querySelector('#auth-modal');
+if (!authModal) {
+  authModal = document.createElement('dialog');
+  authModal.className = 'auth-modal';
+  authModal.id = 'auth-modal';
+  authModal.setAttribute('aria-label', 'Account sign in');
+  document.body.appendChild(authModal);
+}
+
+const authState = { tab: 'email', mode: 'signin', phone: '', name: '', generatedOtp: '', otpSent: false, msg: '', isError: false };
+const googleSvg = `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+  <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+  <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.4 7.3 24 12 24z"/>
+  <path fill="#FBBC05" d="M5.3 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l4-3.1z"/>
+  <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.3 2.6 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/>
+</svg>`;
+
+function renderAuthModal() {
+  if (!authModal) return;
+  if (currentUser) {
+    authModal.innerHTML = `<div class="auth-head">
+      <div>
+        <p class="eyebrow">SCENT GAMES ACCOUNT</p>
+        <h2>Welcome, ${esc(currentUser.name)}</h2>
+      </div>
+      <button class="auth-close" type="button" data-auth-close aria-label="Close">×</button>
+    </div>
+    <div class="auth-profile">
+      <div class="auth-profile-card">
+        <span class="auth-profile-method">Signed in via ${esc(currentUser.method)}</span>
+        <strong>${esc(currentUser.name)}</strong>
+        <span>${esc(currentUser.identifier)}</span>
+      </div>
+      <div class="auth-profile-actions">
+        <a class="btn" href="cart.html">View bag</a>
+        <button class="btn outline" type="button" data-auth-logout>Sign out</button>
+      </div>
+      <p class="auth-demo-note">Demo session stored locally in your browser.</p>
+    </div>`;
+    return;
+  }
+
+  const fb = `<p class="auth-feedback${authState.isError ? ' is-error' : ''}" aria-live="polite">${esc(authState.msg)}</p>`;
+  let bodyHtml = '';
+
+  if (authState.tab === 'google') {
+    bodyHtml = `<form class="auth-form" id="auth-google-form">
+      <div class="auth-field">
+        <label for="auth-g-name">Name</label>
+        <input id="auth-g-name" name="name" type="text" required placeholder="Your name" value="${esc(authState.name || 'Scent Games Guest')}">
+      </div>
+      <div class="auth-field">
+        <label for="auth-g-email">Google Email</label>
+        <input id="auth-g-email" name="email" type="email" required placeholder="you@gmail.com" value="guest@gmail.com">
+      </div>
+      ${fb}
+      <button class="btn auth-submit" type="submit">Continue as Google user</button>
+      <button class="btn outline auth-submit" type="button" data-auth-tab="email">Back to Email / Phone</button>
+    </form>`;
+  } else if (authState.tab === 'phone') {
+    bodyHtml = `<form class="auth-form" id="auth-phone-form">
+      <div class="auth-field">
+        <label for="auth-p-name">Your Name (optional)</label>
+        <input id="auth-p-name" name="name" type="text" placeholder="Aditi Sharma" value="${esc(authState.name)}">
+      </div>
+      <div class="auth-field">
+        <label for="auth-p-tel">Mobile Number</label>
+        <div class="auth-phone-row">
+          <input id="auth-p-tel" name="phone" type="tel" required placeholder="+91 98765 43210" value="${esc(authState.phone)}">
+          <button class="btn outline auth-otp-btn" type="button" data-auth-send-otp>${authState.otpSent ? 'Resend' : 'Send OTP'}</button>
+        </div>
+      </div>
+      ${authState.otpSent ? `<div class="auth-field">
+        <label for="auth-p-otp">Enter 6-Digit OTP</label>
+        <input id="auth-p-otp" name="otp" type="text" inputmode="numeric" maxlength="6" required placeholder="Enter 6-digit OTP">
+      </div>` : ''}
+      ${fb}
+      <button class="btn auth-submit" type="submit">${authState.otpSent ? 'Verify & Sign in' : 'Send OTP'}</button>
+    </form>`;
+  } else {
+    const isSignup = authState.mode === 'signup';
+    bodyHtml = `<div class="auth-subtoggle">
+      <button class="auth-subbtn${!isSignup ? ' is-active' : ''}" type="button" data-auth-mode="signin">Sign In</button>
+      <button class="auth-subbtn${isSignup ? ' is-active' : ''}" type="button" data-auth-mode="signup">Create Account</button>
+    </div>
+    <form class="auth-form" id="auth-email-form">
+      ${isSignup ? `<div class="auth-field">
+        <label for="auth-e-name">Full Name</label>
+        <input id="auth-e-name" name="name" type="text" required placeholder="Your name">
+      </div>` : ''}
+      <div class="auth-field">
+        <label for="auth-e-email">Email</label>
+        <input id="auth-e-email" name="email" type="email" required placeholder="you@example.com">
+      </div>
+      <div class="auth-field">
+        <label for="auth-e-pw">Password</label>
+        <div class="auth-password-wrap">
+          <input id="auth-e-pw" name="password" type="password" minlength="6" required placeholder="Minimum 6 characters">
+          <button class="auth-pw-toggle" type="button" data-auth-pw-toggle>Show</button>
+        </div>
+      </div>
+      ${fb}
+      <button class="btn auth-submit" type="submit">${isSignup ? 'Create account' : 'Sign in'}</button>
+    </form>`;
+  }
+
+  authModal.innerHTML = `<div class="auth-head">
+    <div>
+      <p class="eyebrow">SCENT GAMES ACCOUNT</p>
+      <h2>${authState.tab === 'google' ? 'Continue with Google' : (authState.mode === 'signup' && authState.tab === 'email' ? 'Create account' : 'Sign in')}</h2>
+    </div>
+    <button class="auth-close" type="button" data-auth-close aria-label="Close">×</button>
+  </div>
+  ${authState.tab !== 'google' ? `<div class="auth-tabs" role="tablist">
+    <button class="auth-tab${authState.tab === 'email' ? ' is-active' : ''}" type="button" role="tab" aria-selected="${authState.tab === 'email'}" data-auth-tab="email">Email</button>
+    <button class="auth-tab${authState.tab === 'phone' ? ' is-active' : ''}" type="button" role="tab" aria-selected="${authState.tab === 'phone'}" data-auth-tab="phone">Phone OTP</button>
+  </div>` : ''}
+  ${bodyHtml}
+  ${authState.tab !== 'google' ? `<div class="auth-divider"><span>or</span></div>
+  <button class="auth-google-btn" type="button" data-auth-tab="google">${googleSvg}<span>Continue with Google</span></button>` : ''}
+  <p class="auth-demo-note">Demo login only — session is saved locally in this browser.</p>`;
+}
+
+function openAuthModal() {
+  authState.msg = '';
+  authState.isError = false;
+  if (authState.tab === 'google') authState.tab = 'email';
+  renderAuthModal();
+  if (typeof authModal.showModal === 'function') authModal.showModal();
+  else authModal.setAttribute('open', '');
+}
+
+function closeAuthModal() {
+  if (typeof authModal.close === 'function') authModal.close();
+  else authModal.removeAttribute('open');
+}
+
+function triggerDemoOtp() {
+  const telInput = authModal.querySelector('#auth-p-tel');
+  const nameInput = authModal.querySelector('#auth-p-name');
+  if (telInput) authState.phone = telInput.value.trim();
+  if (nameInput) authState.name = nameInput.value.trim();
+  const digits = authState.phone.replace(/\D/g, '');
+  if (digits.length < 10) {
+    authState.isError = true;
+    authState.msg = 'Enter a valid 10-digit mobile number.';
+    renderAuthModal();
+    return;
+  }
+  authState.generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+  authState.otpSent = true;
+  authState.isError = false;
+  authState.msg = `Demo OTP: ${authState.generatedOtp} — enter it below to sign in.`;
+  renderAuthModal();
+  authModal.querySelector('#auth-p-otp')?.focus();
+}
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-auth-open]')) { openAuthModal(); return; }
+  if (!authModal.contains(e.target) && e.target !== authModal) return;
+  if (e.target === authModal || e.target.closest('[data-auth-close]')) { closeAuthModal(); return; }
+  if (e.target.closest('[data-auth-logout]')) { setAuthUser(null); renderAuthModal(); return; }
+  const tabBtn = e.target.closest('[data-auth-tab]');
+  if (tabBtn) {
+    authState.tab = tabBtn.dataset.authTab;
+    authState.msg = '';
+    authState.isError = false;
+    renderAuthModal();
+    return;
+  }
+  const modeBtn = e.target.closest('[data-auth-mode]');
+  if (modeBtn) {
+    authState.mode = modeBtn.dataset.authMode;
+    authState.msg = '';
+    authState.isError = false;
+    renderAuthModal();
+    return;
+  }
+  const pwToggle = e.target.closest('[data-auth-pw-toggle]');
+  if (pwToggle) {
+    const pw = authModal.querySelector('#auth-e-pw');
+    if (pw) {
+      const show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      pwToggle.textContent = show ? 'Hide' : 'Show';
+    }
+    return;
+  }
+  if (e.target.closest('[data-auth-send-otp]')) { triggerDemoOtp(); }
+});
+
+authModal.addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.target;
+  if (form.id === 'auth-email-form') {
+    const fd = new FormData(form);
+    const email = String(fd.get('email') || '').trim().toLowerCase();
+    const password = String(fd.get('password') || '');
+    const name = String(fd.get('name') || '').trim();
+    if (authState.mode === 'signup') {
+      savedAccounts[email] = { name: name || email.split('@')[0], email, password };
+      try { localStorage.setItem(AUTH_ACCOUNTS_KEY, JSON.stringify(savedAccounts)); } catch { }
+      setAuthUser({ name: savedAccounts[email].name, identifier: email, method: 'Email' });
+      renderAuthModal();
+      return;
+    }
+    const acct = savedAccounts[email];
+    if (!acct) {
+      authState.isError = true;
+      authState.msg = 'No account found for this email. Switch to Create Account.';
+      renderAuthModal();
+      return;
+    }
+    if (acct.password !== password) {
+      authState.isError = true;
+      authState.msg = 'Incorrect password. Please try again.';
+      renderAuthModal();
+      return;
+    }
+    setAuthUser({ name: acct.name, identifier: acct.email, method: 'Email' });
+    renderAuthModal();
+    return;
+  }
+  if (form.id === 'auth-phone-form') {
+    if (!authState.otpSent) { triggerDemoOtp(); return; }
+    const fd = new FormData(form);
+    const otp = String(fd.get('otp') || '').trim();
+    const name = String(fd.get('name') || '').trim();
+    authState.phone = String(fd.get('phone') || '').trim();
+    authState.name = name;
+    if (otp !== authState.generatedOtp) {
+      authState.isError = true;
+      authState.msg = `Invalid OTP. Enter ${authState.generatedOtp} to verify.`;
+      renderAuthModal();
+      return;
+    }
+    setAuthUser({ name: name || 'Mobile Guest', identifier: authState.phone, method: 'Phone OTP' });
+    authState.otpSent = false;
+    authState.generatedOtp = '';
+    renderAuthModal();
+    return;
+  }
+  if (form.id === 'auth-google-form') {
+    const fd = new FormData(form);
+    const name = String(fd.get('name') || '').trim() || 'Scent Games Guest';
+    const email = String(fd.get('email') || '').trim() || 'guest@gmail.com';
+    setAuthUser({ name, identifier: email, method: 'Google' });
+    authState.tab = 'email';
+    renderAuthModal();
+  }
+});
+
+syncAuthUi();
 save(); renderBundle(); renderCart();

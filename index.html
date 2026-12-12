@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scent Games | Play Your Scent</title>
   <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="script.js?v=8" defer></script>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script src="script.js?v=15" defer></script>
 </head>
 
 <body>
@@ -15,11 +15,14 @@
   <div class="announcement">PLAY YOUR SCENT — Discover your signature fragrance</div>
   <header class="header">
     <details class="mobile-menu">
-      <summary>Menu</summary><a href="index.html">Home</a><a href="#products">Shop</a><a href="#bundle">Bundle</a><a href="#story">About</a>
+      <summary>Menu</summary><a href="index.html">Home</a><a href="#products">Shop</a><a href="#bundle">Bundle</a><a
+        href="blog.html">Blog</a><a href="#story">About</a>
     </details>
-    <nav class="desktop-nav"><a href="index.html">Home</a><a href="#products">Shop</a><a href="#bundle">Bundle</a><a href="#story">About</a></nav>
-    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.png" alt="" aria-hidden="true"><span>SCENT GAMES<span>.</span></span></a>
-    <div class="actions"><a href="#products">Search</a><a href="cart.html">Bag (<span data-count>0</span>)</a></div>
+    <nav class="desktop-nav"><a href="index.html">Home</a><a href="#products">Shop</a><a href="#bundle">Bundle</a><a
+        href="blog.html">Blog</a><a href="#story">About</a></nav>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.png" alt="" aria-hidden="true"><span>SCENT
+        GAMES<span>.</span></span></a>
+    <div class="actions"><a href="#products">Search</a><button class="header-auth-btn" type="button" data-auth-open>Login</button><a href="cart.html">Bag (<span data-count>0</span>)</a></div>
   </header>
   <main id="MainContent">
     <!-- HERO: interactive banner carousel -->
@@ -45,19 +48,23 @@
       <h2 class="center">Find your fragrance</h2>
       <div class="categories">
         <a class="category" href="#products" data-filter="Fresh">
-          <div class="category-art" style="background:#a9c4ca"><img src="assets/note-fresh.jpg" alt="Fresh — Citrus &amp; Sea Salt" loading="lazy"></div>
+          <div class="category-art" style="background:#a9c4ca"><img src="assets/note-fresh.jpg"
+              alt="Fresh — Citrus &amp; Sea Salt" loading="lazy"></div>
           <h3>Fresh</h3>
         </a>
         <a class="category" href="#products" data-filter="Vanilla">
-          <div class="category-art" style="background:#e6d4b4"><img src="assets/note-vanilla.jpg" alt="Vanilla — Madagascar Vanilla Bean" loading="lazy"></div>
+          <div class="category-art" style="background:#e6d4b4"><img src="assets/note-vanilla.jpg"
+              alt="Vanilla — Madagascar Vanilla Bean" loading="lazy"></div>
           <h3>Vanilla</h3>
         </a>
         <a class="category" href="#products" data-filter="Woody">
-          <div class="category-art" style="background:#a68b70"><img src="assets/note-woody.jpg" alt="Woody — Oud, Amber &amp; Cardamom" loading="lazy"></div>
+          <div class="category-art" style="background:#a68b70"><img src="assets/note-woody.jpg"
+              alt="Woody — Oud, Amber &amp; Cardamom" loading="lazy"></div>
           <h3>Woody</h3>
         </a>
         <a class="category" href="#products" data-filter="Floral">
-          <div class="category-art" style="background:#d7b2bc"><img src="assets/note-floral.jpg?v=2" alt="Floral — Rose &amp; Botanicals" loading="lazy"></div>
+          <div class="category-art" style="background:#d7b2bc"><img src="assets/note-floral.jpg?v=2"
+              alt="Floral — Rose &amp; Botanicals" loading="lazy"></div>
           <h3>Floral</h3>
         </a>
       </div>
@@ -83,8 +90,10 @@
           </div>
           <div class="bundle-slots" id="bundle-slots"></div>
           <div class="bundle-totals">
-            <div class="bundle-row"><span>Bundle savings</span><strong id="bundle-discount">15%–25% off (3–5 scents)</strong></div>
-            <div class="bundle-row"><span>Bundle total</span><strong id="bundle-total">Select at least 3 scents</strong></div>
+            <div class="bundle-row"><span>Bundle savings</span><strong id="bundle-discount">15%–25% off (3–5
+                scents)</strong></div>
+            <div class="bundle-row"><span>Bundle total</span><strong id="bundle-total">Select at least 3 scents</strong>
+            </div>
           </div>
           <button class="btn" id="bundle-add" type="button" disabled>Select at least 3 scents (0/3)</button>
           <button class="btn outline bundle-clear" id="bundle-clear" type="button" hidden>Clear selection</button>
@@ -95,7 +104,8 @@
     <section class="wrap" id="products">
       <h2 class="center">The Scent Edit</h2>
       <div class="product-filters" id="product-filters" role="group" aria-label="Filter fragrances">
-        <button class="pdp-pill is-active" type="button" data-filter="Extrait de Parfum" aria-pressed="true">Extrait de Parfum</button>
+        <button class="pdp-pill is-active" type="button" data-filter="Extrait de Parfum" aria-pressed="true">Extrait de
+          Parfum</button>
         <button class="pdp-pill" type="button" data-filter="Solid Perfume" aria-pressed="false">Solid Perfume</button>
         <button class="pdp-pill" type="button" data-filter="Fresh" aria-pressed="false">Fresh</button>
         <button class="pdp-pill" type="button" data-filter="Vanilla" aria-pressed="false">Vanilla</button>
@@ -122,11 +132,10 @@
     <section class="wrap ugc-section" id="ugc">
       <div class="ugc-head">
         <div>
-          <p class="eyebrow">@SCENTGAMES · COMMUNITY</p>
-          <h2>Seen &amp; Scented</h2>
+          <!-- <p class="eyebrow">@SCENTGAMES · COMMUNITY</p> -->
+          <h2>Scents At a Glance</h2>
         </div>
-        <p class="section-sub">Real rituals and daily scent layers shared by our community. Tag
-          <strong>@scentgames</strong> to be featured.</p>
+
       </div>
       <div class="ugc-grid" id="ugc-grid"></div>
     </section>

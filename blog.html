@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scent Games | Blog</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css?v=10">
+  <script src="script.js?v=15" defer></script>
+</head>
+
+<body>
+  <a class="skip" href="#MainContent">Skip to content</a>
+  <div class="announcement">PLAY YOUR SCENT — Discover your signature fragrance</div>
+  <header class="header">
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="index.html#bundle">Bundle</a>
+      <a href="blog.html" aria-current="page">Blog</a>
+      <a href="index.html#story">About</a>
+    </details>
+    <nav class="desktop-nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="index.html#bundle">Bundle</a>
+      <a href="blog.html" aria-current="page">Blog</a>
+      <a href="index.html#story">About</a>
+    </nav>
+    <a class="logo" href="index.html"><img class="logo-mark" src="assets/logo.png" alt="" aria-hidden="true"><span>SCENT GAMES<span>.</span></span></a>
+    <div class="actions">
+      <a href="index.html#products">Search</a>
+      <button class="header-auth-btn" type="button" data-auth-open>Login</button>
+      <a href="cart.html">Bag (<span data-count>0</span>)</a>
+    </div>
+  </header>
+
+  <main id="MainContent">
+    <section class="wrap blog-page">
+      <div class="pdp-topbar">
+        <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span><span>Blog</span>
+        </nav>
+        <div class="pdp-switcher" id="blog-filters" role="group" aria-label="Filter articles">
+          <button class="pdp-pill is-active" type="button" data-blog-filter="all" aria-pressed="true">All Stories</button>
+          <button class="pdp-pill" type="button" data-blog-filter="Layering" aria-pressed="false">Layering</button>
+          <button class="pdp-pill" type="button" data-blog-filter="Ingredients" aria-pressed="false">Ingredients</button>
+          <button class="pdp-pill" type="button" data-blog-filter="Fragrance Guide" aria-pressed="false">Fragrance Guide</button>
+        </div>
+      </div>
+
+      <div class="discover-head center">
+        <p class="eyebrow">THE SCENT JOURNAL</p>
+        <h1>Notes, Rituals &amp; Craft</h1>
+        <p class="section-sub">Guides on 30% Extrait concentration, layering solid balms with EDPs, and choosing a scent for your mood.</p>
+      </div>
+
+      <div class="blog-grid" id="blog-grid"></div>
+    </section>
+    <dialog class="ugc-modal blog-modal" id="blog-modal" aria-label="Blog article"></dialog>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-subscribe">
+        <h3>Subscribe</h3>
+        <p class="footer-sub">Enter your email below to be the first to know about new collections and product launches.</p>
+        <form id="newsletter">
+          <div class="subscribe-pill">
+            <input type="email" required placeholder="Enter your email" aria-label="Enter your email">
+            <button class="subscribe-btn" type="submit" aria-label="Subscribe">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          <p id="newsletter-message" aria-live="polite"></p>
+        </form>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        <a href="product.html?id=blue-drip">Blue Drip</a>
+        <a href="product.html?id=rich-af">Rich AF</a>
+        <a href="product.html?id=what-if">What If</a>
+        <a href="product.html?id=lush-muse">Lush Muse</a>
+        <a href="product.html?id=vanillicious">Vanillicious</a>
+        <a href="product.html?id=rouge-fantasy">Rouge Fantasy</a>
+        <a href="product.html?id=solid-perfume-pack-4">Solid Perfume Pack of 4</a>
+      </div>
+      <div>
+        <h3>About</h3>
+        <a href="index.html#story">About us</a>
+        <a href="blog.html">Blog</a>
+        <a href="#contact">Contact Us</a>
+        <a href="products.html">All Products</a>
+      </div>
+      <div>
+        <h3>Need help?</h3>
+        <a href="index.html#products">Search</a>
+        <a href="index.html#terms">Terms &amp; Conditions</a>
+        <a href="index.html#privacy">Privacy Policy</a>
+        <a href="index.html#refund">Refund and Return</a>
+        <a href="index.html#shipping">Shipping Policy</a>
+      </div>
+      <div id="contact">
+        <h3>Contact us</h3>
+        <a href="mailto:scentgames2026@gmail.com">scentgames2026@gmail.com</a>
+        <a href="tel:+919278451118">+91 9278451118</a>
+        <p class="footer-timing">Timing: 9:00am to 6:00pm, Monday to Saturday</p>
+      </div>
+    </div>
+    <p class="footer-brand">SCENT GAMES</p>
+    <p class="copyright">© 2026 Scent Games</p>
+  </footer>
+</body>
+
+</html>
+
