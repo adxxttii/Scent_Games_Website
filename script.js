@@ -392,11 +392,11 @@ const ugcPosts = [
     handle: '@meera.daily',
     type: 'Reel',
     quote: '“Someone asked what I was wearing before I even reached the elevator.”',
-    caption: 'Date-night rotation: Rich AF paired with minimal gold and silk.',
-    productId: 'rich-af',
-    gradient: 'linear-gradient(160deg,#9c7c5e,#453427)',
+    caption: 'Date-night rotation: Rouge Fantasy paired with minimal gold and silk.',
+    productId: 'rouge-fantasy',
+    gradient: 'linear-gradient(160deg,#cf9ba2,#451b23)',
     video: 'RF_CREATIVE_VIDEO.mp4',
-    poster: 'Amazon/Rich AF/h.jpeg',
+    poster: 'Amazon/Rouge Fantasy/h.jpeg',
     image: ''
   },
   {
