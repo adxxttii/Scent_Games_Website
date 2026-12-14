@@ -670,6 +670,30 @@ footer a:hover {
     text-decoration: none
 }
 
+.footer-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(40px, 9vw, 130px);
+    max-width: 1360px;
+    margin: 56px auto 0
+}
+
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    color: #fff;
+    opacity: .9;
+    transition: opacity .2s, transform .2s
+}
+
+.footer-social a:hover {
+    opacity: 1;
+    transform: translateY(-1px)
+}
+
 .footer-brand {
     text-align: center;
     font-size: clamp(24px, 3.2vw, 42px);
@@ -677,7 +701,7 @@ footer a:hover {
     letter-spacing: .24em;
     text-transform: uppercase;
     color: #fff;
-    margin: 84px 0 56px
+    margin: 52px 0 48px
 }
 
 .copyright {
