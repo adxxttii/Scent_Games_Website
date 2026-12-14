@@ -118,7 +118,47 @@ h3 {
 }
 
 .actions {
-    justify-content: flex-end
+    justify-content: flex-end;
+    gap: 16px
+}
+
+.action-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity .2s
+}
+
+.action-icon:hover {
+    opacity: .68;
+    text-decoration: none
+}
+
+.bag-badge {
+    position: absolute;
+    top: -1px;
+    right: -4px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font: 700 10px/16px Arial, sans-serif;
+    text-align: center
+}
+
+.bag-badge[hidden] {
+    display: none
 }
 
 .navitem {
@@ -2429,22 +2469,16 @@ footer a:hover {
     color: #3a3734
 }
 
-.header-auth-btn {
-    background: none;
-    border: 0;
-    padding: 0;
-    font: inherit;
-    color: inherit;
-    cursor: pointer;
-    white-space: nowrap
-}
-
-.header-auth-btn:hover {
-    text-decoration: underline
-}
-
-.header-auth-btn.is-signed-in {
-    font-weight: 700
+.header-auth-btn.is-signed-in::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: 1px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2f7d4b;
+    border: 1.5px solid var(--paper)
 }
 
 .auth-modal {

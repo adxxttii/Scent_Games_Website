@@ -445,7 +445,10 @@ function save() {
     if (freeGift) localStorage.setItem('sg-free-gift', freeGift);
     else localStorage.removeItem('sg-free-gift');
   } catch { }
-  document.querySelectorAll('[data-count]').forEach(e => e.textContent = totalCount);
+  document.querySelectorAll('[data-count]').forEach(e => {
+    e.textContent = totalCount;
+    if (e.classList.contains('bag-badge')) e.hidden = totalCount === 0;
+  });
 }
 function setFreeGift(id) {
   freeGift = freeSolidOptions.some(g => g.id === id) ? id : '';
@@ -1341,14 +1344,13 @@ try {
 function syncAuthUi() {
   document.querySelectorAll('[data-auth-open]').forEach(btn => {
     if (currentUser && currentUser.name) {
-      const shortName = currentUser.name.trim().split(/\s+/)[0].slice(0, 12);
-      btn.textContent = `Hi, ${shortName}`;
       btn.classList.add('is-signed-in');
       btn.setAttribute('aria-label', `Account (${currentUser.name})`);
+      btn.setAttribute('title', `Signed in as ${currentUser.name}`);
     } else {
-      btn.textContent = 'Login';
       btn.classList.remove('is-signed-in');
       btn.setAttribute('aria-label', 'Login or create account');
+      btn.setAttribute('title', 'Login');
     }
   });
 }
